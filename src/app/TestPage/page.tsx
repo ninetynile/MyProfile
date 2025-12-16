@@ -3,7 +3,7 @@ import styles from "./page.module.css";
 export default function Home() {
 	return (
 		<div className={styles.page}>
-			<main className={styles.main}>Pechdanai Saepong</main>
+			<main className={styles.main}>Test</main>
 		</div>
 	);
 }
