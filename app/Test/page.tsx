@@ -114,7 +114,7 @@ export default function HiraganaTestPage() {
 			
 			{/* Custom Round */}
 			<Show when={!started && mode === "custom"}>
-				<div className="flex flex-col gap-3 w-1/4">
+				<div className="flex flex-col gap-3 w-auto">
 					<NumberInput.Root
 						value={count.toString()}
 						onValueChange={(e) => setCount(Number(e.value))}
@@ -133,7 +133,7 @@ export default function HiraganaTestPage() {
 
 							<NumberInput.ValueText
 								textAlign="center"
-								fontSize="xl"
+								fontSize="24px"
 								minW="3ch"
 							/>
 
@@ -144,7 +144,7 @@ export default function HiraganaTestPage() {
 							</NumberInput.IncrementTrigger>
 						</HStack>
 					</NumberInput.Root>
-					<Button onClick={startTest} className="w-full">
+					<Button onClick={startTest} className="w-full" size="xl" >
 						Start
 					</Button>
 				</div>
