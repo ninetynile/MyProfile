@@ -1,7 +1,9 @@
+"use client"
 export default function Home() {
-	return (
-		<div className="flex min-h-screen w-full justify-center items-center">
-			HomePage
-		</div>
-	);
+  return (
+    <div className="min-h-screen w-full flex justify-center items-center">
+      <div>HomePage</div>
+
+    </div>
+  );
 }

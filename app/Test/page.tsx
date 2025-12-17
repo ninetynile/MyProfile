@@ -11,7 +11,7 @@ import {
 	Text,
 	Show,
 	Heading,
-	DataList
+	DataList,
 } from "@chakra-ui/react";
 
 import { useHiraganaTestUtil } from "./TestUtil";
@@ -31,19 +31,22 @@ export default function HiraganaTestPage() {
 		setCount,
 		selectMode,
 		startTest,
-		wrongAnswers
+		wrongAnswers,
 	} = useHiraganaTestUtil();
 
 	return (
 		<div className="min-h-screen flex justify-center items-center flex-col gap-3">
 			<Show when={index < count && started}>
-				<form onSubmit={submitAnswer} className="flex justify-center items-center flex-col gap-3">
+				<form
+					onSubmit={submitAnswer}
+					className="flex justify-center items-center flex-col gap-3"
+				>
 					{currentChar && (
 						<Heading
-						textStyle="5xl"
-						border="1px solid white"
-						rounded="md"
-						padding="1rem"
+							textStyle="5xl"
+							border="1px solid white"
+							rounded="md"
+							padding="1rem"
 						>
 							{currentChar.char}
 						</Heading>
@@ -56,9 +59,7 @@ export default function HiraganaTestPage() {
 						variant="flushed"
 					/>
 					<ButtonGroup>
-						<Button type="submit">
-							Next
-						</Button>
+						<Button type="submit">Next</Button>
 						<Button type="button" onClick={restart}>
 							Restart
 						</Button>
@@ -75,8 +76,12 @@ export default function HiraganaTestPage() {
 					<DataList.Root orientation="horizontal">
 						{wrongAnswers.map((item) => (
 							<DataList.Item key={item.char}>
-							<DataList.ItemLabel>{item.char}</DataList.ItemLabel>
-							<DataList.ItemValue>{item.correct}</DataList.ItemValue>
+								<DataList.ItemLabel>
+									{item.char}
+								</DataList.ItemLabel>
+								<DataList.ItemValue>
+									{item.correct}
+								</DataList.ItemValue>
 							</DataList.Item>
 						))}
 					</DataList.Root>
