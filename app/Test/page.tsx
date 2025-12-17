@@ -36,6 +36,7 @@ export default function HiraganaTestPage() {
 
 	return (
 		<div className="min-h-screen flex justify-center items-center flex-col gap-3">
+			{/* Main Content */}
 			<Show when={index < count && started}>
 				<form
 					onSubmit={submitAnswer}
@@ -64,9 +65,11 @@ export default function HiraganaTestPage() {
 							Restart
 						</Button>
 					</ButtonGroup>
+					<Text className="mt-2">{index + 1}/{count}</Text>
 				</form>
 			</Show>
-
+			
+			{/* Summary */}
 			<Show when={index === count}>
 				<VStack gap="4">
 					<h3>Summary</h3>
@@ -87,7 +90,8 @@ export default function HiraganaTestPage() {
 					</DataList.Root>
 				</VStack>
 			</Show>
-
+			
+			{/* Home */}
 			<Show when={!started && mode === ""}>
 				<VStack gap="4" className="w-3/5">
 					<Heading textStyle="2xl">Select Mode</Heading>
@@ -106,7 +110,8 @@ export default function HiraganaTestPage() {
 					</Button>
 				</VStack>
 			</Show>
-
+			
+			{/* Custom Round */}
 			<Show when={!started && mode === "custom"}>
 				<div className="flex flex-col gap-3 w-1/4">
 					<NumberInput.Root
