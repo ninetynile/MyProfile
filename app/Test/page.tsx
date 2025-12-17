@@ -58,6 +58,7 @@ export default function HiraganaTestPage() {
 						onChange={(e) => setInput(e.target.value)}
 						textAlign="center"
 						variant="flushed"
+						fontSize="20px"
 					/>
 					<ButtonGroup>
 						<Button type="submit">Next</Button>
