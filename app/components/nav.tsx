@@ -35,7 +35,7 @@ export default function Navbar() {
       {/* Mobile menu */}
       {open && (
         <div className="md:hidden border-t border-slate-700">
-          <div className="flex flex-col gap-2 px-4 py-3">
+          <div className="flex flex-col gap-4 px-4 py-3">
             <Link onClick={() => setOpen(false)} href="/">
               Home
             </Link>
