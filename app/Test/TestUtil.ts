@@ -170,6 +170,10 @@ export function useHiraganaTestUtil() {
 
 	const currentChar = shuffled[index];
 
+	const wrongAnswers: Answer[] = answers.filter(
+		(answer) => answer.correct.toLowerCase() !== answer.input.toLowerCase(),
+	);
+
 	return {
 		index,
 		count,
@@ -186,5 +190,6 @@ export function useHiraganaTestUtil() {
 		setStarted,
 		selectMode,
 		startTest,
+		wrongAnswers
 	};
 }

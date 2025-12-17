@@ -11,6 +11,7 @@ import {
 	Text,
 	Show,
 	Heading,
+	DataList
 } from "@chakra-ui/react";
 
 import { useHiraganaTestUtil } from "./TestUtil";
@@ -30,6 +31,7 @@ export default function HiraganaTestPage() {
 		setCount,
 		selectMode,
 		startTest,
+		wrongAnswers
 	} = useHiraganaTestUtil();
 
 	return (
@@ -70,6 +72,14 @@ export default function HiraganaTestPage() {
 					<p>Correct: {score}</p>
 					<p>Accuracy: {((score / count) * 100).toFixed(2)}%</p>
 					<Button onClick={restart}>Restart</Button>
+					<DataList.Root orientation="horizontal">
+						{wrongAnswers.map((item) => (
+							<DataList.Item key={item.char}>
+							<DataList.ItemLabel>{item.char}</DataList.ItemLabel>
+							<DataList.ItemValue>{item.correct}</DataList.ItemValue>
+							</DataList.Item>
+						))}
+					</DataList.Root>
 				</VStack>
 			</Show>
 
