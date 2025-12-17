@@ -25,7 +25,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setOpen(!open)}
-          className="md:hidden"
+          className="md:hidden text-xl"
           aria-label="Toggle menu"
         >
           ☰
