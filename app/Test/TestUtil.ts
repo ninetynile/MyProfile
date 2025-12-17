@@ -121,8 +121,8 @@ export function useHiraganaTestUtil() {
 		setAnswers((prev) => [
 			...prev,
 			{
-				char: currentChar.char,
-				correct: currentChar.romaji,
+				char: currentChar?.char,
+				correct: currentChar?.romaji,
 				input,
 			},
 		]);
