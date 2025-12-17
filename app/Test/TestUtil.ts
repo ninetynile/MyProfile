@@ -1,74 +1,75 @@
-import { useState } from "react";
+import { use, useEffect, useState } from "react";
+import axios from "axios";
 
-const HIRAGANA: { char: string; romaji: string }[] = [
-	// A-row
-	{ char: "あ", romaji: "a" },
-	{ char: "い", romaji: "i" },
-	{ char: "う", romaji: "u" },
-	{ char: "え", romaji: "e" },
-	{ char: "お", romaji: "o" },
+// const HIRAGANA: { char: string; romaji: string }[] = [
+// 	// A-row
+// 	{ char: "あ", romaji: "a" },
+// 	{ char: "い", romaji: "i" },
+// 	{ char: "う", romaji: "u" },
+// 	{ char: "え", romaji: "e" },
+// 	{ char: "お", romaji: "o" },
 
-	// KA-row
-	{ char: "か", romaji: "ka" },
-	{ char: "き", romaji: "ki" },
-	{ char: "く", romaji: "ku" },
-	{ char: "け", romaji: "ke" },
-	{ char: "こ", romaji: "ko" },
+// 	// KA-row
+// 	{ char: "か", romaji: "ka" },
+// 	{ char: "き", romaji: "ki" },
+// 	{ char: "く", romaji: "ku" },
+// 	{ char: "け", romaji: "ke" },
+// 	{ char: "こ", romaji: "ko" },
 
-	// SA-row
-	{ char: "さ", romaji: "sa" },
-	{ char: "し", romaji: "shi" },
-	{ char: "す", romaji: "su" },
-	{ char: "せ", romaji: "se" },
-	{ char: "そ", romaji: "so" },
+// 	// SA-row
+// 	{ char: "さ", romaji: "sa" },
+// 	{ char: "し", romaji: "shi" },
+// 	{ char: "す", romaji: "su" },
+// 	{ char: "せ", romaji: "se" },
+// 	{ char: "そ", romaji: "so" },
 
-	// TA-row
-	{ char: "た", romaji: "ta" },
-	{ char: "ち", romaji: "chi" },
-	{ char: "つ", romaji: "tsu" },
-	{ char: "て", romaji: "te" },
-	{ char: "と", romaji: "to" },
+// 	// TA-row
+// 	{ char: "た", romaji: "ta" },
+// 	{ char: "ち", romaji: "chi" },
+// 	{ char: "つ", romaji: "tsu" },
+// 	{ char: "て", romaji: "te" },
+// 	{ char: "と", romaji: "to" },
 
-	// NA-row
-	{ char: "な", romaji: "na" },
-	{ char: "に", romaji: "ni" },
-	{ char: "ぬ", romaji: "nu" },
-	{ char: "ね", romaji: "ne" },
-	{ char: "の", romaji: "no" },
+// 	// NA-row
+// 	{ char: "な", romaji: "na" },
+// 	{ char: "に", romaji: "ni" },
+// 	{ char: "ぬ", romaji: "nu" },
+// 	{ char: "ね", romaji: "ne" },
+// 	{ char: "の", romaji: "no" },
 
-	// HA-row
-	{ char: "は", romaji: "ha" },
-	{ char: "ひ", romaji: "hi" },
-	{ char: "ふ", romaji: "fu" },
-	{ char: "へ", romaji: "he" },
-	{ char: "ほ", romaji: "ho" },
+// 	// HA-row
+// 	{ char: "は", romaji: "ha" },
+// 	{ char: "ひ", romaji: "hi" },
+// 	{ char: "ふ", romaji: "fu" },
+// 	{ char: "へ", romaji: "he" },
+// 	{ char: "ほ", romaji: "ho" },
 
-	// MA-row
-	{ char: "ま", romaji: "ma" },
-	{ char: "み", romaji: "mi" },
-	{ char: "む", romaji: "mu" },
-	{ char: "め", romaji: "me" },
-	{ char: "も", romaji: "mo" },
+// 	// MA-row
+// 	{ char: "ま", romaji: "ma" },
+// 	{ char: "み", romaji: "mi" },
+// 	{ char: "む", romaji: "mu" },
+// 	{ char: "め", romaji: "me" },
+// 	{ char: "も", romaji: "mo" },
 
-	// YA-row
-	{ char: "や", romaji: "ya" },
-	{ char: "ゆ", romaji: "yu" },
-	{ char: "よ", romaji: "yo" },
+// 	// YA-row
+// 	{ char: "や", romaji: "ya" },
+// 	{ char: "ゆ", romaji: "yu" },
+// 	{ char: "よ", romaji: "yo" },
 
-	// RA-row
-	{ char: "ら", romaji: "ra" },
-	{ char: "り", romaji: "ri" },
-	{ char: "る", romaji: "ru" },
-	{ char: "れ", romaji: "re" },
-	{ char: "ろ", romaji: "ro" },
+// 	// RA-row
+// 	{ char: "ら", romaji: "ra" },
+// 	{ char: "り", romaji: "ri" },
+// 	{ char: "る", romaji: "ru" },
+// 	{ char: "れ", romaji: "re" },
+// 	{ char: "ろ", romaji: "ro" },
 
-	// WA-row
-	{ char: "わ", romaji: "wa" },
-	{ char: "を", romaji: "wo" },
+// 	// WA-row
+// 	{ char: "わ", romaji: "wa" },
+// 	{ char: "を", romaji: "wo" },
 
-	// N
-	{ char: "ん", romaji: "n" },
-];
+// 	// N
+// 	{ char: "ん", romaji: "n" },
+// ];
 
 interface Answer {
 	char: string;
@@ -84,6 +85,23 @@ export function useHiraganaTestUtil() {
 	const [answers, setAnswers] = useState<Answer[]>([]); //store
 	const [mode, setMode] = useState(""); //store mode
 	const [shuffled, setShuffled] = useState<typeof HIRAGANA>([]);
+	const [HIRAGANA, setHIRAGANA] = useState<[]>();
+
+
+	const getHiragana = async () => {
+		try {
+			axios.get("https://simple-node-livid.vercel.app/hiragana")
+			.then((res) => {
+				setHIRAGANA(res.data)
+			})
+		} catch (error) {
+			console.log(error)
+		}
+	}
+
+	useEffect(() => {
+		getHiragana()
+	}, [])
 
 	function shuffle<T>(array: T[]): T[] {
 		const copy = [...array];
@@ -95,7 +113,9 @@ export function useHiraganaTestUtil() {
 	}
 
 	//submit an answer
-	const submitAnswer = () => {
+	const submitAnswer = (e: React.FormEvent<HTMLFormElement>) => {
+		e.preventDefault(); // ⛔ stop page reload
+
 		if (!currentChar) return;
 
 		setAnswers((prev) => [

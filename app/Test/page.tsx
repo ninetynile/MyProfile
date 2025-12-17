@@ -35,17 +35,17 @@ export default function HiraganaTestPage() {
 	return (
 		<div className="min-h-screen flex justify-center items-center flex-col gap-3">
 			<Show when={index < count && started}>
-				{currentChar && (
-					<Heading
+				<form onSubmit={submitAnswer} className="flex justify-center items-center flex-col gap-3">
+					{currentChar && (
+						<Heading
 						textStyle="5xl"
 						border="1px solid white"
 						rounded="md"
 						padding="1rem"
-					>
-						{currentChar.char}
-					</Heading>
-				)}
-				<div className="w-2/5">
+						>
+							{currentChar.char}
+						</Heading>
+					)}
 					<Input
 						type="text"
 						value={input}
@@ -53,13 +53,15 @@ export default function HiraganaTestPage() {
 						textAlign="center"
 						variant="flushed"
 					/>
-				</div>
-				<ButtonGroup>
-					<Button onClick={submitAnswer}>
-						{index < count ? "Next" : "Submit"}
-					</Button>
-					<Button onClick={restart}>Restart</Button>
-				</ButtonGroup>
+					<ButtonGroup>
+						<Button type="submit">
+							Next
+						</Button>
+						<Button type="button" onClick={restart}>
+							Restart
+						</Button>
+					</ButtonGroup>
+				</form>
 			</Show>
 
 			<Show when={index === count}>
