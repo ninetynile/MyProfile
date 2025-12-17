@@ -115,22 +115,30 @@ export function useHiraganaTestUtil() {
 		(answer) => answer.correct.toLowerCase() === answer.input.toLowerCase(),
 	).length;
 
-	useEffect(() => {
-		if (mode === "custom") {
+	const startTest = () => {
+		const list =
+			mode === "all" ? shuffle(HIRAGANA) : shuffle(HIRAGANA).slice(0, count);
+
+		setShuffled(list);
+		setIndex(0);
+		setAnswers([]);
+		setInput("");
+		setStarted(true);
+	};
+
+	const selectMode = (selected: "custom" | "all") => {
+		setMode(selected);
+
+		if (selected === "custom") {
 			setCount(5);
-		} else if (mode === "all") {
+			setStarted(false);
+		}
+
+		if (selected === "all") {
 			setCount(HIRAGANA.length);
 			setStarted(true);
 		}
-		if (started) {
-			const list =
-				mode === "all" ? shuffle(HIRAGANA) : shuffle(HIRAGANA).slice(0, count);
-
-			setShuffled(list);
-			setIndex(0);
-			setAnswers([]);
-		}
-	}, [mode, started, count]);
+	};
 
 	const restart = () => {
 		setIndex(0);
@@ -156,5 +164,7 @@ export function useHiraganaTestUtil() {
 		setMode,
 		setCount,
 		setStarted,
+		selectMode,
+		startTest,
 	};
 }

@@ -27,6 +27,8 @@ export default function HiraganaTestPage() {
 		setMode,
 		setCount,
 		setStarted,
+		selectMode,
+		startTest,
 	} = useHiraganaTestUtil();
 
 	return (
@@ -61,8 +63,15 @@ export default function HiraganaTestPage() {
 			)}
 			{!started && mode === "" && (
 				<ButtonGroup>
-					<Button onClick={() => setMode("custom")}>Custom</Button>
-					<Button onClick={() => setMode("all")}>All Characters</Button>
+					<Button onClick={() => selectMode("custom")}>Custom</Button>
+					<Button
+						onClick={() => {
+							selectMode("all");
+							startTest();
+						}}
+					>
+						All Characters
+					</Button>
 				</ButtonGroup>
 			)}
 			{!started && mode === "custom" && (
@@ -96,7 +105,7 @@ export default function HiraganaTestPage() {
 							</NumberInput.IncrementTrigger>
 						</HStack>
 					</NumberInput.Root>
-					<Button onClick={() => setStarted(true)} className="w-full">
+					<Button onClick={startTest} className="w-full">
 						Start
 					</Button>
 				</div>
