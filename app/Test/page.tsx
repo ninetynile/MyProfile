@@ -8,6 +8,7 @@ import {
 	IconButton,
 	HStack,
 	VStack,
+	Text,
 } from "@chakra-ui/react";
 
 import { useHiraganaTestUtil } from "./TestUtil";
@@ -24,9 +25,7 @@ export default function HiraganaTestPage() {
 		submitAnswer,
 		setInput,
 		mode,
-		setMode,
 		setCount,
-		setStarted,
 		selectMode,
 		startTest,
 	} = useHiraganaTestUtil();
@@ -35,7 +34,7 @@ export default function HiraganaTestPage() {
 		<div className="min-h-screen flex justify-center items-center flex-col gap-3">
 			{index < count && started && (
 				<>
-					{currentChar && <h3>{currentChar.char}</h3>}
+					{currentChar && <Text textStyle="3xl">{currentChar.char}</Text>}
 					<div className="w-2/5">
 						<Input
 							type="text"
@@ -65,6 +64,7 @@ export default function HiraganaTestPage() {
 				<ButtonGroup>
 					<Button onClick={() => selectMode("custom")}>Custom</Button>
 					<Button
+						colorPalette="green"
 						onClick={() => {
 							selectMode("all");
 							startTest();
