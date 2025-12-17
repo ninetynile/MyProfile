@@ -112,7 +112,7 @@ export function useHiraganaTestUtil() {
 	};
 
 	const score: number = answers.filter(
-		(answer) => answer.correct === answer.input,
+		(answer) => answer.correct.toLowerCase() === answer.input.toLowerCase(),
 	).length;
 
 	useEffect(() => {
@@ -130,7 +130,7 @@ export function useHiraganaTestUtil() {
 			setIndex(0);
 			setAnswers([]);
 		}
-	}, [mode, started]);
+	}, [mode, started, count]);
 
 	const restart = () => {
 		setIndex(0);
