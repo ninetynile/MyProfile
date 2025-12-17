@@ -33,7 +33,7 @@ export default function HiraganaTestPage() {
 		<div className="min-h-screen flex justify-center items-center flex-col gap-3">
 			{index < count && started && (
 				<>
-					<h3>{currentChar.char}</h3>
+					{currentChar && <h3>{currentChar.char}</h3>}
 					<div className="w-2/5">
 						<Input
 							type="text"
