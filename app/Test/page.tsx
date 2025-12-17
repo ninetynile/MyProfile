@@ -13,10 +13,11 @@ import {
 	Heading,
 	DataList,
 } from "@chakra-ui/react";
-
+import { motion, AnimatePresence } from "framer-motion";
 import { useHiraganaTestUtil } from "./TestUtil";
 
 export default function HiraganaTestPage() {
+	const MotionBox = motion.div;
 	const {
 		index,
 		count,
@@ -42,16 +43,28 @@ export default function HiraganaTestPage() {
 					onSubmit={submitAnswer}
 					className="flex justify-center items-center flex-col gap-3"
 				>
+					<AnimatePresence mode="wait">
 					{currentChar && (
+						<motion.div
+						key={index} // 🔥 required
+						initial={{ opacity: 0, x: 60 }}
+						animate={{ opacity: 1, x: 0 }}
+						exit={{ opacity: 0, x: -60 }}
+						transition={{ duration: 0.25, ease: "easeOut" }}
+						>
 						<Heading
+							background="white"
 							textStyle="5xl"
 							border="1px solid white"
 							rounded="md"
 							padding="1rem"
+							color="black"
 						>
 							{currentChar.char}
 						</Heading>
+						</motion.div>
 					)}
+					</AnimatePresence>
 					<Input
 						type="text"
 						value={input}
