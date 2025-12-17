@@ -61,7 +61,8 @@ export default function HiraganaTestPage() {
 						fontSize="20px"
 					/>
 					<ButtonGroup>
-						<Button type="submit">Next</Button>
+						<Button type="submit">{index + 1 === count ? 'Finish' 
+						: 'Next'}</Button>
 						<Button type="button" onClick={restart}>
 							Restart
 						</Button>
