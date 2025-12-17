@@ -9,6 +9,8 @@ import {
 	HStack,
 	VStack,
 	Text,
+	Show,
+	Heading,
 } from "@chakra-ui/react";
 
 import { useHiraganaTestUtil } from "./TestUtil";
@@ -32,49 +34,63 @@ export default function HiraganaTestPage() {
 
 	return (
 		<div className="min-h-screen flex justify-center items-center flex-col gap-3">
-			{index < count && started && (
-				<>
-					{currentChar && <Text textStyle="3xl">{currentChar.char}</Text>}
-					<div className="w-2/5">
-						<Input
-							type="text"
-							value={input}
-							onChange={(e) => setInput(e.target.value)}
-							textAlign="center"
-							variant="flushed"
-						/>
-					</div>
-					<ButtonGroup>
-						<Button onClick={submitAnswer}>
-							{index < count ? "Next" : "Submit"}
-						</Button>
-						<Button onClick={restart}>Restart</Button>
-					</ButtonGroup>
-				</>
-			)}
-			{index === count && (
+			<Show when={index < count && started}>
+				{currentChar && (
+					<Heading
+						textStyle="5xl"
+						border="1px solid white"
+						rounded="md"
+						padding="1rem"
+					>
+						{currentChar.char}
+					</Heading>
+				)}
+				<div className="w-2/5">
+					<Input
+						type="text"
+						value={input}
+						onChange={(e) => setInput(e.target.value)}
+						textAlign="center"
+						variant="flushed"
+					/>
+				</div>
+				<ButtonGroup>
+					<Button onClick={submitAnswer}>
+						{index < count ? "Next" : "Submit"}
+					</Button>
+					<Button onClick={restart}>Restart</Button>
+				</ButtonGroup>
+			</Show>
+
+			<Show when={index === count}>
 				<VStack gap="4">
 					<h3>Summary</h3>
 					<p>Correct: {score}</p>
 					<p>Accuracy: {((score / count) * 100).toFixed(2)}%</p>
 					<Button onClick={restart}>Restart</Button>
 				</VStack>
-			)}
-			{!started && mode === "" && (
-				<ButtonGroup>
-					<Button onClick={() => selectMode("custom")}>Custom</Button>
+			</Show>
+
+			<Show when={!started && mode === ""}>
+				<VStack gap="4" className="w-3/5">
+					<Heading textStyle="2xl">Select Mode</Heading>
+					<Button onClick={() => selectMode("custom")} width="100%">
+						<Text textStyle="xl">Custom Characters</Text>
+					</Button>
 					<Button
+						width="100%"
 						colorPalette="green"
 						onClick={() => {
 							selectMode("all");
 							startTest();
 						}}
 					>
-						All Characters
+						<Text textStyle="xl">All Characters</Text>
 					</Button>
-				</ButtonGroup>
-			)}
-			{!started && mode === "custom" && (
+				</VStack>
+			</Show>
+
+			<Show when={!started && mode === "custom"}>
 				<div className="flex flex-col gap-3 w-1/4">
 					<NumberInput.Root
 						value={count.toString()}
@@ -109,7 +125,7 @@ export default function HiraganaTestPage() {
 						Start
 					</Button>
 				</div>
-			)}
+			</Show>
 		</div>
 	);
 }
