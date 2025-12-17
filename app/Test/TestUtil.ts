@@ -85,7 +85,7 @@ export function useHiraganaTestUtil() {
 	const [answers, setAnswers] = useState<Answer[]>([]); //store
 	const [mode, setMode] = useState(""); //store mode
 	const [shuffled, setShuffled] = useState<typeof HIRAGANA>([]);
-	const [HIRAGANA, setHIRAGANA] = useState<[]>();
+	const [HIRAGANA, setHIRAGANA] = useState<{ char: string; romaji: string }[]>([]);
 
 
 	const getHiragana = async () => {
