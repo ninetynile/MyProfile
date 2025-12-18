@@ -60,9 +60,9 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
 						exit={{ y: "-100%" }}
 						transition={{ duration: 0.35, ease: "easeInOut" }}
 					>
-						<div className="h-full w-full bg-black/10 backdrop-blur-sm shadow-2xl flex flex-col justify-start">
+						<div className="h-full w-full bg-black/10 backdrop-blur-sm shadow-2xl flex flex-col justify-center">
 							{/* Header */}
-							<div className="flex justify-end p-4">
+							<div className="fixed top-0 right-0 p-4">
 								<Button
 									onClick={() => setOpen(false)}
 									variant="ghost"
@@ -74,11 +74,10 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
 
 							{/* Content */}
 							<div className="flex w-full flex-col justify-center items-center gap-10">
-								<Box className="flex flex-col gap-5 min-w-1/3">
-									<Text fontSize={44} className="flex flex-row gap-2 items-center">Email <LuMail /></Text>
-									<Text
-										fontSize={32}
-										className="flex flex-row gap-2"
+								<Box className="flex flex-col gap-5 min-w-1/3 max-sm:min-w-9/10">
+									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[32px]">Email <LuMail /></Box>
+									<Box
+										className="flex flex-row gap-2 text-[32px] max-sm:text-[24px]"
 									>
 										Pechdanai.sp@gmail.com
 										<Clipboard.Root value="pechdanai.sp@gmail.com">
@@ -91,14 +90,13 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
 												</IconButton>
 											</Clipboard.Trigger>
 										</Clipboard.Root>
-									</Text>
+									</Box>
 								</Box>
 
-                <Box className="flex flex-col gap-5 min-w-1/3">
-									<Text fontSize={44} className="flex flex-row gap-2 items-center">Phone<LuPhone /></Text>
-									<Text
-										fontSize={32}
-										className="flex flex-row gap-2"
+                <Box className="flex flex-col gap-5 min-w-1/3 max-sm:min-w-9/10">
+									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[32px]">Phone<LuPhone /></Box>
+									<Box
+										className="flex flex-row gap-2 text-[32px] max-sm:text-[24px]"
 									>
 										+66 096-161-3959
 										<Clipboard.Root value="0961613959">
@@ -111,17 +109,16 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
 												</IconButton>
 											</Clipboard.Trigger>
 										</Clipboard.Root>
-									</Text>
+									</Box>
 								</Box>
 
-								<Box className="flex flex-col gap-5 min-w-1/3">
-									<Text fontSize={44} className="flex flex-row gap-2 items-center">LinkedIn <FaLinkedin /></Text>
-									<Text
-										fontSize={32}
-										className="flex flex-row gap-2"
+								<Box className="flex flex-col gap-5 min-w-1/3 max-sm:min-w-9/10">
+									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[32px]">LinkedIn <FaLinkedin /></Box>
+									<Box
+										className="flex flex-row gap-2 text-[32px] max-sm:text-[24px]"
 									>
-										<Link href="https://www.linkedin.com/in/pechdanai-saepong/">Pechdanai LinkedIn</Link>
-									</Text>
+										<Link href="https://www.linkedin.com/in/pechdanai-saepong/" className="border-b">Pechdanai LinkedIn</Link>
+									</Box>
 								</Box>
 							</div>
 						</div>

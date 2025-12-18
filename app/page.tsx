@@ -8,6 +8,7 @@ import {
 	CloseButton,
 	Drawer,
 	Portal,
+	Box
 } from "@chakra-ui/react";
 import { TypeAnimation } from "react-type-animation";
 import { LuArrowDownToLine } from "react-icons/lu";
@@ -24,21 +25,21 @@ export default function Home() {
 			<main className="flex flex-col items-center justify-center w-full gap-10 text-white">
 				<Text fontSize="2xl">Hello, I'm</Text>
 
-				<Text fontSize="6xl" className="flex flex-col justify-center items-center">
-					PECHDANAI SAEPONG
-					<Text className="flex flex-row justify-center items-center text-xl"><LuMapPin size={24}/>&nbsp;Bangkok, Thailand</Text>
-				</Text>
+				<Box className="flex flex-col justify-center items-center gap-2">
+					<Text className="text-[50px] max-sm:text-[36px]">PECHDANAI SAEPONG</Text>
+					<Box className="flex flex-row justify-center items-center text-xl"><LuMapPin size={24}/>&nbsp;Bangkok, Thailand</Box>
+				</Box>
 
 				<TypeAnimation
 					sequence={["Full Stack Developer", 1000, "", 1000]}
-					wrapper="span"
 					speed={30}
-					style={{ fontSize: "2em", display: "inline-block" }}
+					wrapper="span"
+  					className="inline-block text-[40px] max-sm:text-[24px]"
 					repeat={Infinity}
 				/>
 
 				{/* Download Resume Button */}
-				<ButtonGroup>
+				<Box className="flex flex-row max-sm:flex-col gap-2">
 					<Button
 						colorScheme="teal"
 						size="lg"
@@ -55,7 +56,7 @@ export default function Home() {
 						Contact Me <LuArrowUpRight />
 					</Button>
 					<GlassDrawer open={open} setOpen={setOpen} />
-				</ButtonGroup>
+				</Box>
 			</main>
 		</div>
 	);
