@@ -85,24 +85,24 @@ export function useHiraganaTestUtil() {
 	const [answers, setAnswers] = useState<Answer[]>([]); //store
 	const [mode, setMode] = useState(""); //store mode
 	const [shuffled, setShuffled] = useState<typeof HIRAGANA>([]);
-	const [HIRAGANA, setHIRAGANA] = useState<{ char: string; romaji: string }[]>([]);
+	// const [HIRAGANA, setHIRAGANA] = useState<{ char: string; romaji: string }[]>([]);
 
 	const [hasMounted, setHasMounted] = useState(false)
 
-	const getHiragana = async () => {
-		try {
-			axios.get("https://simple-node-livid.vercel.app/hiragana")
-			.then((res) => {
-				setHIRAGANA(res.data)
-			})
-		} catch (error) {
-			console.log(error)
-		}
-	}
+	// const getHiragana = async () => {
+	// 	try {
+	// 		axios.get("https://simple-node-livid.vercel.app/hiragana")
+	// 		.then((res) => {
+	// 			setHIRAGANA(res.data)
+	// 		})
+	// 	} catch (error) {
+	// 		console.log(error)
+	// 	}
+	// }
 
-	useEffect(() => {
-		getHiragana()
-	}, [])
+	// useEffect(() => {
+	// 	getHiragana()
+	// }, [])
 
 	function shuffle<T>(array: T[]): T[] {
 		const copy = [...array];
