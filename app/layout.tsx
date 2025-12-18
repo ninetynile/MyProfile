@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Mono } from "next/font/google";
 import { Provider } from "@/components/ui/provider";
 import "./globals.css";
 import Navbar from "@/app/components/nav";
 
-const geistSans = Geist({
-	variable: "--font-geist-sans",
+const spaceMono = Space_Mono({
 	subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-	variable: "--font-geist-mono",
-	subsets: ["latin"],
+	weight: ["400", "700"],
+	variable: "--font-space-mono",
 });
 
 export const metadata: Metadata = {
@@ -26,9 +22,7 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang="en" suppressHydrationWarning>
-			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-			>
+			<body className={`${spaceMono.variable} font-mono antialiased`}>
 				<Provider>
 					<Navbar />
 					{children}

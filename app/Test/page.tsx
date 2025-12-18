@@ -121,7 +121,6 @@ export default function HiraganaTestPage() {
 						colorPalette="green"
 						onClick={() => {
 							selectMode("all");
-							startTest();
 						}}
 					>
 						<Text textStyle="xl">All Characters</Text>

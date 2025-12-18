@@ -156,7 +156,7 @@ export function useHiraganaTestUtil() {
 		}
 
 		if (selected === "all") {
-			setCount(HIRAGANA.length);
+			setCount(46);
 			setStarted(true);
 		}
 	};

@@ -1,3 +1,12 @@
 @layer reset, base, components, utilities;
 
 @import "tailwindcss";
+
+
+:root {
+	--font-space-mono: 'Space Mono', monospace;
+}
+
+body {
+	font-family: var(--font-space-mono);
+}

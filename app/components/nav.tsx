@@ -19,7 +19,7 @@ export default function Navbar() {
     );
 
   return (
-    <nav className="bg-slate-600/20 text-white w-[calc(100dvw-2rem)] fixed mt-4 mx-4 rounded-3xl backdrop-blur-sm z-1000">
+    <nav className="bg-slate-600/20 text-white w-[calc(100dvw-2rem)] fixed mt-4 mx-4 rounded-3xl backdrop-blur-sm z-10">
       {/* Top bar */}
       <div className="h-14 flex items-center justify-between gap-8 px-4">
         <Link
@@ -76,11 +76,11 @@ export default function Navbar() {
           <Link href="/" className={linkClass("/")}>
             Home
           </Link>
-          <Link href="/Test" className={linkClass("/Test")}>
-            Test
-          </Link>
           <Link href="/Project" className={linkClass("/Project")}>
             Project
+          </Link>
+          <Link href="/Test" className={linkClass("/Test")}>
+            Test
           </Link>
         </div>
 
@@ -106,18 +106,18 @@ export default function Navbar() {
               Home
             </Link>
             <Link
-              href="/Test"
-              className={linkClass("/Test")}
-              onClick={() => setOpen(false)}
-            >
-              Test
-            </Link>
-            <Link
               href="/Project"
               className={linkClass("/Project")}
               onClick={() => setOpen(false)}
             >
               Project
+            </Link>
+            <Link
+              href="/Test"
+              className={linkClass("/Test")}
+              onClick={() => setOpen(false)}
+            >
+              Test
             </Link>
           </div>
         </div>
