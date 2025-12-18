@@ -2,27 +2,89 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import clsx from "clsx";
+import { Box, Flex, Text } from "@chakra-ui/react";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  const linkClass = (href: string) =>
+    clsx(
+      "relative pb-1 transition-colors",
+      pathname === href
+        ? "text-white after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-white"
+        : "text-slate-300 hover:text-white"
+    );
 
   return (
-    <nav className="bg-slate-900 text-white w-full absolute t-0">
+    <nav className="bg-slate-600/20 text-white w-[calc(100dvw-2rem)] fixed mt-4 mx-4 rounded-3xl backdrop-blur-sm z-1000">
       {/* Top bar */}
-      <div className="h-14 flex items-center justify-between px-4">
-        <Link href="/" className="text-lg font-semibold">
-          MyApp
+      <div className="h-14 flex items-center justify-between gap-8 px-4">
+        <Link
+          href="/"
+          className="
+            group
+            flex items-center
+            h-10
+            overflow-hidden
+            rounded-full
+            bg-white/20
+            backdrop-blur-md
+            transition-all duration-300 ease-out
+            w-10 hover:w-56
+          "
+        >
+          {/* Circle initials */}
+          <div
+            className="
+              flex items-center justify-center
+              w-10 h-10
+              text-sm font-bold text-white
+              shrink-0
+              transition-all duration-200
+              group-hover:hidden
+              group-hover:scale-75
+            "
+          >
+            PS
+          </div>
+
+          {/* Full name (hidden → visible on hover) */}
+          <span
+            className="
+              ml-2
+              whitespace-nowrap
+              text-white
+              text-sm font-medium
+              opacity-0
+              translate-x-2
+              transition-all duration-300
+              group-hover:opacity-100
+              group-hover:translate-x-0
+              text-center
+              w-full
+            "
+          >
+            PECHDANAI SAEPONG
+          </span>
         </Link>
 
+        {/* Desktop */}
         <div className="hidden md:flex gap-6">
-          <Link href="/" className="hover:text-slate-300">
+          <Link href="/" className={linkClass("/")}>
             Home
           </Link>
-          <Link href="/Test" className="hover:text-slate-300">
+          <Link href="/Test" className={linkClass("/Test")}>
             Test
+          </Link>
+          <Link href="/Project" className={linkClass("/Project")}>
+            Project
           </Link>
         </div>
 
+        {/* Mobile toggle */}
         <button
           onClick={() => setOpen(!open)}
           className="md:hidden text-xl"
@@ -34,13 +96,28 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-slate-700">
+        <div className="md:hidden border-t border-white/20">
           <div className="flex flex-col gap-4 px-4 py-3">
-            <Link onClick={() => setOpen(false)} href="/">
+            <Link
+              href="/"
+              className={linkClass("/")}
+              onClick={() => setOpen(false)}
+            >
               Home
             </Link>
-            <Link onClick={() => setOpen(false)} href="/Test">
+            <Link
+              href="/Test"
+              className={linkClass("/Test")}
+              onClick={() => setOpen(false)}
+            >
               Test
+            </Link>
+            <Link
+              href="/Project"
+              className={linkClass("/Project")}
+              onClick={() => setOpen(false)}
+            >
+              Project
             </Link>
           </div>
         </div>

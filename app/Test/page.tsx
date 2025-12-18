@@ -36,7 +36,7 @@ export default function HiraganaTestPage() {
 	} = useHiraganaTestUtil();
 
 	return (
-		<div className="min-h-dvh max-h-dvh flex justify-center items-center flex-col gap-3">
+		<div className="min-h-dvh max-h-dvh flex justify-center items-center flex-col gap-3 bg-zinc-900">
 			{/* Main Content */}
 			<Show when={index < count && started}>
 				<form
