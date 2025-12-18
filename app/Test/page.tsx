@@ -44,26 +44,26 @@ export default function HiraganaTestPage() {
 					className="flex justify-center items-center flex-col gap-3"
 				>
 					<AnimatePresence mode="wait">
-					{currentChar && (
-						<motion.div
-						key={index} // 🔥 required
-						initial={{ opacity: 0, x: 60 }}
-						animate={{ opacity: 1, x: 0 }}
-						exit={{ opacity: 0, x: -60 }}
-						transition={{ duration: 0.25, ease: "easeOut" }}
-						>
-						<Heading
-							background="white"
-							textStyle="5xl"
-							border="1px solid white"
-							rounded="md"
-							padding="1rem"
-							color="black"
-						>
-							{currentChar.char}
-						</Heading>
-						</motion.div>
-					)}
+						{currentChar && (
+							<MotionBox
+								key={index} // 🔥 required
+								initial={{ opacity: 0, x: 60 }}
+								animate={{ opacity: 1, x: 0 }}
+								exit={{ opacity: 0, x: -60 }}
+								transition={{ duration: 0.25, ease: "easeOut" }}
+							>
+								<Heading
+									background="white"
+									textStyle="5xl"
+									border="1px solid white"
+									rounded="md"
+									padding="1rem"
+									color="black"
+								>
+									{currentChar.char}
+								</Heading>
+							</MotionBox>
+						)}
 					</AnimatePresence>
 					<Input
 						type="text"
@@ -74,16 +74,19 @@ export default function HiraganaTestPage() {
 						fontSize="20px"
 					/>
 					<ButtonGroup>
-						<Button type="submit">{index + 1 === count ? 'Finish' 
-						: 'Next'}</Button>
+						<Button type="submit">
+							{index + 1 === count ? "Finish" : "Next"}
+						</Button>
 						<Button type="button" onClick={restart}>
 							Restart
 						</Button>
 					</ButtonGroup>
-					<Text className="mt-2">{index + 1}/{count}</Text>
+					<Text className="mt-2">
+						{index + 1}/{count}
+					</Text>
 				</form>
 			</Show>
-			
+
 			{/* Summary */}
 			<Show when={index === count}>
 				<VStack gap="4">
@@ -105,7 +108,7 @@ export default function HiraganaTestPage() {
 					</DataList.Root>
 				</VStack>
 			</Show>
-			
+
 			{/* Home */}
 			<Show when={!started && mode === ""}>
 				<VStack gap="4" className="w-3/5">
@@ -125,7 +128,7 @@ export default function HiraganaTestPage() {
 					</Button>
 				</VStack>
 			</Show>
-			
+
 			{/* Custom Round */}
 			<Show when={!started && mode === "custom"}>
 				<div className="flex flex-col gap-3 w-auto">
@@ -158,7 +161,13 @@ export default function HiraganaTestPage() {
 							</NumberInput.IncrementTrigger>
 						</HStack>
 					</NumberInput.Root>
-					<Button onClick={startTest} className="w-full" size="xl" >
+					<Button
+						onClick={startTest}
+						className="w-full"
+						size="xl"
+						boxShadow="0px 5px 0px 0px rgba(255, 255, 255, 0.39)"
+						transition="all 0.15s ease-out"
+					>
 						Start
 					</Button>
 				</div>
