@@ -74,10 +74,10 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
 
 							{/* Content */}
 							<div className="flex w-full flex-col justify-center items-center gap-10">
-								<Box className="flex flex-col gap-5 min-w-1/3 max-sm:min-w-9/10">
-									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[32px]">Email <LuMail /></Box>
+								<Box className="flex flex-col gap-5 max-sm:gap-3 min-w-1/3 max-sm:min-w-9/10">
+									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[28px]">Email <LuMail /></Box>
 									<Box
-										className="flex flex-row gap-2 text-[32px] max-sm:text-[24px]"
+										className="flex flex-row gap-2 text-[32px] max-sm:text-[20px]"
 									>
 										Pechdanai.sp@gmail.com
 										<Clipboard.Root value="pechdanai.sp@gmail.com">
@@ -93,10 +93,10 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
 									</Box>
 								</Box>
 
-                <Box className="flex flex-col gap-5 min-w-1/3 max-sm:min-w-9/10">
-									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[32px]">Phone<LuPhone /></Box>
+                <Box className="flex flex-col gap-5 max-sm:gap-3 min-w-1/3 max-sm:min-w-9/10">
+									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[28px]">Phone<LuPhone /></Box>
 									<Box
-										className="flex flex-row gap-2 text-[32px] max-sm:text-[24px]"
+										className="flex flex-row gap-2 text-[32px] max-sm:text-[20px]"
 									>
 										+66 096-161-3959
 										<Clipboard.Root value="0961613959">
@@ -112,10 +112,10 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
 									</Box>
 								</Box>
 
-								<Box className="flex flex-col gap-5 min-w-1/3 max-sm:min-w-9/10">
-									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[32px]">LinkedIn <FaLinkedin /></Box>
+								<Box className="flex flex-col gap-5 max-sm:gap-3 min-w-1/3 max-sm:min-w-9/10">
+									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[28px]">LinkedIn <FaLinkedin /></Box>
 									<Box
-										className="flex flex-row gap-2 text-[32px] max-sm:text-[24px]"
+										className="flex flex-row gap-2 text-[32px] max-sm:text-[20px]"
 									>
 										<Link href="https://www.linkedin.com/in/pechdanai-saepong/" className="border-b">Pechdanai LinkedIn</Link>
 									</Box>
