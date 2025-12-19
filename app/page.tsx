@@ -52,7 +52,7 @@ export default function Home() {
 					>
 						Download Resume <LuArrowDownToLine />
 					</Button>
-					<Button size="lg" onClick={() => setOpen(true)} className="flex flex-row gap-2 items-center">
+					<Button variant="outline" size="lg" onClick={() => setOpen(true)} className="flex flex-row gap-2 items-center">
 						Contact Me <LuArrowUpRight />
 					</Button>
 					<GlassDrawer open={open} setOpen={setOpen} />

@@ -116,7 +116,7 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
 									<Box
 										className="flex flex-row gap-2 text-[32px] max-sm:text-[20px] items-center" 
 									>
-										<Link href="https://www.linkedin.com/in/pechdanai-saepong/" className="border-b">Pechdanai LinkedIn</Link>
+										<Link href="https://www.linkedin.com/in/pechdanai-saepong/" target="_blank" className="border-b">Pechdanai LinkedIn</Link>
 									</Box>
 								</Box>
 							</div>

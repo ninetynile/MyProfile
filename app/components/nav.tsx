@@ -82,9 +82,9 @@ export default function Navbar() {
           <Link href="/Project" className={linkClass("/Project")}>
             Project
           </Link>
-          {/* <Link href="/Test" className={linkClass("/Test")}>
-            Test
-          </Link> */}
+          <Link href="/StockExchangeTest" className={linkClass("/StockExchangeTest")}>
+            StockExchangeTest
+          </Link>
         </div>
 
         {/* Mobile toggle */}
@@ -115,13 +115,13 @@ export default function Navbar() {
             >
               Project
             </Link>
-            {/* <Link
-              href="/Test"
-              className={linkClass("/Test")}
+            <Link
+              href="/StockExchangeTest"
+              className={linkClass("/StockExchangeTest")}
               onClick={() => setOpen(false)}
             >
-              Test
-            </Link> */}
+              StockExchangeTest
+            </Link>
           </div>
         </div>
       )}

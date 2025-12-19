@@ -9,6 +9,7 @@ type ProjectCardProps = {
   image: string;
   href: string;
   current_status: string;
+  stack?: string[];
 };
 
 export default function ProjectCard({
@@ -16,7 +17,8 @@ export default function ProjectCard({
   description,
   image,
   href,
-  current_status
+  current_status,
+  stack
 }: ProjectCardProps) {
   return (
     <Card.Root
@@ -39,10 +41,15 @@ export default function ProjectCard({
       <Card.Body gap="2">
         <Card.Title>{title}</Card.Title>
         <Card.Description>{description}</Card.Description>
+        <Box className="flex flex-row gap-2">
+          {stack?.map((item) => (
+            <Badge className="w-fit" colorPalette="white" variant="outline" key={item}>{item}</Badge>
+          ))}
+        </Box>
       </Card.Body>
 
       <Card.Footer gap="2">
-        <Box className="flex flex-row items-end justify-between w-full">
+        <Box className="flex flex-row items-center justify-between w-full">
           <Link href={href} target="_blank">
             <Button variant="solid">Visit</Button>
           </Link>
