@@ -21,7 +21,7 @@ export default function Home() {
 	const [open, setOpen] = useState(false);
 
 	return (
-		<div className="min-h-dvh w-full pt-24 bg-zinc-900 flex items-center justify-center">
+		<div className="min-h-dvh w-full pt-24 flex items-center justify-center">
 			<main className="flex flex-col items-center justify-center w-full gap-10 text-white">
 				<Text fontSize="2xl">Hello, I'm</Text>
 

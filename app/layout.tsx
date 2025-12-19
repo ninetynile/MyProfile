@@ -25,7 +25,7 @@ export default function RootLayout({
 			<body className={`${spaceMono.variable} font-mono antialiased`}>
 				<Provider>
 					<Navbar />
-					{children}
+					<div className="bg-zinc-700">{children}</div>
 				</Provider>
 			</body>
 		</html>

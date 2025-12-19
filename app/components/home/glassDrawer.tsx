@@ -49,7 +49,7 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
           /> */}
 
           <motion.div
-            className="fixed inset-0 z-[999] pointer-events-none bg-black/50"
+            className="fixed inset-0 z-999 pointer-events-none bg-black/50"
             initial={{ y: "-100%" }}
             animate={{ y: 0 }}
             exit={{ y: "-100%" }}
