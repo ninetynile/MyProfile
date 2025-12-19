@@ -40,28 +40,26 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
 		<AnimatePresence>
 			{open && (
 				<>
-					{/* Backdrop */}
-					<motion.div
-						key="backdrop"
-						className="fixed inset-0 z-[998] bg-black/40 backdrop-blur-sm"
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1 }}
-						exit={{ opacity: 0 }}
-						transition={{ duration: 0.25 }}
-						onClick={() => setOpen(false)}
-					/>
+					{/* <motion.div
+            className="fixed inset-0 z-[998] bg-black/40 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(false)}
+          /> */}
 
-					{/* Drawer */}
-					<motion.div
-						key="drawer"
-						className="fixed inset-0 z-[999]"
-						initial={{ y: "-100%" }}
-						animate={{ y: 0 }}
-						exit={{ y: "-100%" }}
-						transition={{ duration: 0.35, ease: "easeInOut" }}
-					>
-						<div className="h-full w-full bg-black/10 backdrop-blur-sm shadow-2xl flex flex-col justify-center">
-							{/* Header */}
+          <motion.div
+            className="fixed inset-0 z-[999] pointer-events-none bg-black/50"
+            initial={{ y: "-100%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "-100%" }}
+            transition={{ duration: 0.35, ease: "easeInOut" }}
+          >
+						<div
+          className="h-full w-full bg-black/10 backdrop-blur-sm shadow-2xl
+                     flex flex-col justify-center pointer-events-auto"
+          onClick={(e) => {e.stopPropagation(); setOpen(false);}}
+        >
 							<div className="fixed top-0 right-0 p-4">
 								<Button
 									onClick={() => setOpen(false)}
@@ -72,19 +70,19 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
 								</Button>
 							</div>
 
-							{/* Content */}
-							<div className="flex w-full flex-col justify-center items-center gap-10">
+							<div className="flex w-full flex-col justify-center items-center gap-10" tabIndex={0} >
 								<Box className="flex flex-col gap-5 max-sm:gap-3 min-w-1/3 max-sm:min-w-9/10">
 									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[28px]">Email <LuMail /></Box>
 									<Box
-										className="flex flex-row gap-2 text-[32px] max-sm:text-[20px]"
+										className="flex flex-row gap-2 text-[32px] max-sm:text-[20px] items-center"
 									>
 										Pechdanai.sp@gmail.com
 										<Clipboard.Root value="pechdanai.sp@gmail.com">
 											<Clipboard.Trigger asChild>
-												<IconButton
+												<IconButton 
 													variant="surface"
-													size="md"
+                          size={{ base: "sm", md: "md" }}
+                          onClick={(e) => e.stopPropagation()}
 												>
 													<Clipboard.Indicator />
 												</IconButton>
@@ -96,14 +94,15 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
                 <Box className="flex flex-col gap-5 max-sm:gap-3 min-w-1/3 max-sm:min-w-9/10">
 									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[28px]">Phone<LuPhone /></Box>
 									<Box
-										className="flex flex-row gap-2 text-[32px] max-sm:text-[20px]"
+										className="flex flex-row gap-2 text-[32px] max-sm:text-[20px] items-center"
 									>
 										+66 096-161-3959
 										<Clipboard.Root value="0961613959">
 											<Clipboard.Trigger asChild>
 												<IconButton
 													variant="surface"
-													size="md"
+													size={{ base: "sm", md: "md" }}
+                          onClick={(e) => e.stopPropagation()}
 												>
 													<Clipboard.Indicator />
 												</IconButton>
@@ -115,7 +114,7 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
 								<Box className="flex flex-col gap-5 max-sm:gap-3 min-w-1/3 max-sm:min-w-9/10">
 									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[28px]">LinkedIn <FaLinkedin /></Box>
 									<Box
-										className="flex flex-row gap-2 text-[32px] max-sm:text-[20px]"
+										className="flex flex-row gap-2 text-[32px] max-sm:text-[20px] items-center" 
 									>
 										<Link href="https://www.linkedin.com/in/pechdanai-saepong/" className="border-b">Pechdanai LinkedIn</Link>
 									</Box>

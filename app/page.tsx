@@ -26,8 +26,8 @@ export default function Home() {
 				<Text fontSize="2xl">Hello, I'm</Text>
 
 				<Box className="flex flex-col justify-center items-center gap-2">
-					<Text className="text-[50px] max-sm:text-[36px]">PECHDANAI SAEPONG</Text>
-					<Box className="flex flex-row justify-center items-center text-xl"><LuMapPin size={24}/>&nbsp;Bangkok, Thailand</Box>
+					<Text className="text-[50px] max-sm:text-[34px]">PECHDANAI SAEPONG</Text>
+					<Box className="flex flex-row justify-center items-center text-[20px] max-sm:text-[16px]"><LuMapPin size={24}/>&nbsp;Bangkok, Thailand</Box>
 				</Box>
 
 				<TypeAnimation
