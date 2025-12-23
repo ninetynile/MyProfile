@@ -134,44 +134,6 @@ export default function StockExchangeTest() {
 							</VStack>
 						</Box>
 					)}
-					{/* <Table.Root size="sm" variant="outline" className="h-fit max-w-[90dvw] overflow-auto" >
-						<Table.Header>
-							<Table.Row>
-								<Table.ColumnHeader>Stock</Table.ColumnHeader>
-								<Table.ColumnHeader>
-									Category
-								</Table.ColumnHeader>
-								<Table.ColumnHeader>
-									Buying Price
-								</Table.ColumnHeader>
-								<Table.ColumnHeader>
-									Buy Date
-								</Table.ColumnHeader>
-								<Table.ColumnHeader>
-									Current Price
-								</Table.ColumnHeader>
-								<Table.ColumnHeader>
-									Status
-								</Table.ColumnHeader>
-							</Table.Row>
-						</Table.Header>
-						<Table.Body>
-							{stockStore.boughtStockList.map((item) => (
-								<Table.Row key={item.symbol}>
-									<Table.Cell>{item.symbol}</Table.Cell>
-									<Table.Cell>{item.amount}</Table.Cell>
-									<Table.Cell>{item.price}</Table.Cell>
-									<Table.Cell>
-										{new Date(
-											item.buyDate
-										).toLocaleString()}
-									</Table.Cell>
-									<Table.Cell>{getMatchingSymbolPrice(item.symbol)}</Table.Cell>
-									<Table.Cell>{calPercent(getMatchingSymbolPrice(item.symbol), item.price).toFixed(4)}</Table.Cell>
-								</Table.Row>
-							))}
-						</Table.Body>
-					</Table.Root> */}
 					<div className="hidden sm:block">
 						{/* DESKTOP TABLE */}
 						<Table.Root
@@ -251,7 +213,7 @@ export default function StockExchangeTest() {
 							return (
 								<div
 									key={item.symbol}
-									className="rounded-lg border p-4 shadow-sm"
+									className="rounded-lg border p-4 shadow-sm min-w-[80dvw]"
 								>
 									<div className="flex justify-between items-center">
 										<span className="font-bold text-lg">
