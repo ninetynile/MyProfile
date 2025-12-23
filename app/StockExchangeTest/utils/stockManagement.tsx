@@ -22,7 +22,7 @@ export function useStockManagement() {
 	const [open, setOpen] = useState(false);
 	// const [boughtStock, setBoughtStock] = useState<boughtStock[]>([]);
 	const [hasStock, setHasStock] = useState<boolean>(false);
-	const [butAmount, setButAmount] = useState<number>(0);
+	const [buyAmount, setButAmount] = useState<number>(0);
 	const [sellAmount, setSellAmount] = useState<number>(0);
 	const [allPrice, setAllPrice] = useState<allPrice>();
     const [currentLocalTime, setCurrentLocalTime] = useState<Date>();
@@ -37,11 +37,11 @@ export function useStockManagement() {
 		e.preventDefault();
 		try {
 			axios
-				.get(
-					`https://simple-node-livid.vercel.app/api/stock?symbol=${symbol}`
-				)
+				.post('https://simple-node-livid.vercel.app/api/stock', {
+					symbol: [symbol]
+				})
 				.then((res) => {
-					const price = res.data.price;
+					const price = res.data.allPrice[0].price;
 					setPrice(price);
 					setHasStock(true);
 				})
@@ -62,14 +62,14 @@ export function useStockManagement() {
 			return;
 		}
 
-		if (butAmount < 1) {
+		if (buyAmount < 1) {
 			console.log("Invalid Amount");
 			return;
 		}
 
 		stockStore.buyStock({
 			symbol: symbol,
-			amount: butAmount,
+			amount: buyAmount,
 			price: price,
 			buyDate: new Date().toISOString(),
 		});
@@ -108,7 +108,7 @@ export function useStockManagement() {
 			return;
 		}
 
-		if (butAmount < 1) {
+		if (sellAmount < 1) {
 			console.log("Invalid Amount");
 			return;
 		}
