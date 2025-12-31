@@ -2,62 +2,131 @@
 
 import {
 	Text,
-	Heading,
 	Button,
-	ButtonGroup,
-	CloseButton,
-	Drawer,
-	Portal,
-	Box
+	Box,
+	ScrollArea,
+	IconButton,
 } from "@chakra-ui/react";
 import { TypeAnimation } from "react-type-animation";
-import { LuArrowDownToLine } from "react-icons/lu";
-import { useState } from "react";
+import { LuArrowDownToLine, LuArrowUp } from "react-icons/lu";
+import { useEffect, useRef, useState } from "react";
+import { LuMapPin, LuArrowUpRight } from "react-icons/lu";
+import { motion } from "framer-motion";
 import GlassDrawer from "./components/home/glassDrawer";
-import { LuMapPin } from "react-icons/lu";
-import { LuArrowUpRight } from "react-icons/lu";
+import Experience from "./components/home/experience";
 
 export default function Home() {
 	const [open, setOpen] = useState(false);
+	const [showTop, setShowTop] = useState(false);
+
+	const viewportRef = useRef<HTMLDivElement | null>(null);
+	const MotionButton = motion(Button);
+
+	// 🔥 detect scroll
+	useEffect(() => {
+		const el = viewportRef.current;
+		if (!el) return;
+
+		const onScroll = () => {
+			setShowTop(el.scrollTop > 300);
+		};
+
+		el.addEventListener("scroll", onScroll);
+		return () => el.removeEventListener("scroll", onScroll);
+	}, []);
+
+	const scrollToTop = () => {
+		viewportRef.current?.scrollTo({
+			top: 0,
+			behavior: "smooth",
+		});
+	};
 
 	return (
-		<div className="min-h-dvh w-full pt-24 flex items-center justify-center">
-			<main className="flex flex-col items-center justify-center w-full gap-10 text-white">
-				<Text fontSize="2xl">Hello, I'm</Text>
+		<ScrollArea.Root height="100dvh" max-w="100%" >
+			<ScrollArea.Viewport ref={viewportRef}>
+				<ScrollArea.Content>
+					<Box className="min-h-dvh w-full flex flex-col items-center justify-center overflow-hidden">
+						<main className="flex flex-col items-center justify-center w-full gap-10 text-white min-h-[90dvh]">
+							<Text fontSize="2xl">Hello, I'm</Text>
 
-				<Box className="flex flex-col justify-center items-center gap-2">
-					<Text className="text-[50px] max-sm:text-[34px]">PECHDANAI SAEPONG</Text>
-					<Box className="flex flex-row justify-center items-center text-[20px] max-sm:text-[16px]"><LuMapPin size={24}/>&nbsp;Bangkok, Thailand</Box>
-				</Box>
+							<Box className="flex flex-col justify-center items-center gap-2">
+								<Text className="text-[80px] max-sm:text-[34px]">
+									PECHDANAI SAEPONG
+								</Text>
+								<Box className="flex flex-row items-center text-[20px]">
+									<LuMapPin size={24} />
+									&nbsp;Bangkok, Thailand
+								</Box>
+							</Box>
 
-				<TypeAnimation
-					sequence={["Full Stack Developer", 1000, "", 1000]}
-					speed={30}
-					wrapper="span"
-  					className="inline-block text-[40px] max-sm:text-[24px]"
-					repeat={Infinity}
-				/>
+							<TypeAnimation
+								sequence={["Full Stack Developer", 1000, "", 1000]}
+								speed={30}
+								repeat={Infinity}
+								className="text-[40px] max-sm:text-[20px]"
+							/>
 
-				{/* Download Resume Button */}
-				<Box className="flex flex-row max-sm:flex-col gap-2">
-					<Button
-						colorScheme="teal"
-						size="lg"
-						onClick={() => {
-							window.open(
-								"https://simple-node-livid.vercel.app/api/download/resume",
-								"_blank"
-							);
-						}}
-					>
-						Download Resume <LuArrowDownToLine />
-					</Button>
-					<Button variant="outline" size="lg" onClick={() => setOpen(true)} className="flex flex-row gap-2 items-center">
-						Contact Me <LuArrowUpRight />
-					</Button>
-					<GlassDrawer open={open} setOpen={setOpen} />
-				</Box>
-			</main>
-		</div>
+							<Box className="flex gap-2 max-sm:flex-col">
+								<MotionButton
+									colorScheme="teal"
+									size="lg"
+									initial={{ x: -60, opacity: 0 }}
+									animate={{ x: 0, opacity: 1 }}
+									onClick={() =>
+										window.open(
+											"https://simple-node-livid.vercel.app/api/download/resume",
+											"_blank"
+										)
+									}
+								>
+									Download Resume <LuArrowDownToLine />
+								</MotionButton>
+
+								<MotionButton
+									variant="outline"
+									size="lg"
+									initial={{ x: 60, opacity: 0 }}
+									animate={{ x: 0, opacity: 1 }}
+									onClick={() => setOpen(true)}
+								>
+									Contact Me <LuArrowUpRight />
+								</MotionButton>
+
+								<GlassDrawer open={open} setOpen={setOpen} />
+							</Box>
+						</main>
+
+						<Experience />
+					</Box>
+				</ScrollArea.Content>
+			</ScrollArea.Viewport>
+
+			{/* 🔝 Scroll to top button */}
+			<motion.div
+				initial={{ opacity: 0, scale: 0.8 }}
+				animate={{
+					opacity: showTop ? 1 : 0,
+					scale: showTop ? 1 : 0.8,
+				}}
+				transition={{ duration: 0.3 }}
+				style={{
+					position: "absolute",
+					right: 24,
+					bottom: 24,
+					pointerEvents: showTop ? "auto" : "none",
+				}}
+			>
+				<IconButton
+					aria-label="Scroll to top"
+					
+					colorScheme="teal"
+					size="lg"
+					borderRadius="full"
+					onClick={scrollToTop}
+					boxShadow="lg"
+				><LuArrowUp /></IconButton>
+			</motion.div>
+		</ScrollArea.Root>
 	);
 }

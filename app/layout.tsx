@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Space_Mono } from "next/font/google";
 import { Provider } from "@/components/ui/provider";
 import "./globals.css";
-import Navbar from "@/app/components/nav";
+import Navbar from "@/app/components/nav2";
 
 const spaceMono = Space_Mono({
 	subsets: ["latin"],
@@ -21,7 +21,7 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en" suppressHydrationWarning>
+		<html lang="en" suppressHydrationWarning >
 			<body className={`${spaceMono.variable} font-mono antialiased`}>
 				<Provider>
 					<Navbar />

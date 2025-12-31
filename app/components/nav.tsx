@@ -22,7 +22,7 @@ export default function Navbar() {
   );
 
   return (
-    <nav className="bg-slate-400/20 text-white w-[calc(100dvw-2rem)] fixed mt-4 mx-4 rounded-3xl backdrop-blur-sm z-10">
+    <nav className="bg-slate-200/20 text-white w-[calc(100dvw-2rem)] fixed mt-4 mx-4 rounded-3xl backdrop-blur-sm z-10">
       {/* Top bar */}
       <div className="h-14 flex items-center justify-start max-sm:justify-between gap-8 px-4">
         <Link

@@ -9,9 +9,31 @@ import { LuMoon, LuSun } from "react-icons/lu"
 
 export interface ColorModeProviderProps extends ThemeProviderProps {}
 
-export function ColorModeProvider(props: ColorModeProviderProps) {
+export function ColorModeProvider({
+  children,
+  ...props
+}: {
+  children: React.ReactNode
+}) {
+  const [mounted, setMounted] = React.useState(false)
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  // 🔥 Prevent hydration mismatch
+  if (!mounted) {
+    return <>{children}</>
+  }
+
   return (
-    <ThemeProvider attribute="class" disableTransitionOnChange {...props} />
+    <ThemeProvider
+      attribute="class"
+      disableTransitionOnChange
+      {...props}
+    >
+      {children}
+    </ThemeProvider>
   )
 }
 

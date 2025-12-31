@@ -4,13 +4,6 @@ import { use, useEffect, useState } from "react";
 import axios from "axios";
 import useStockStore from "@/app/stores/stockStore";
 
-type boughtStock = {
-    symbol: string;
-    amount: number;
-    price: number;
-    buyDate: Date;
-};
-
 type allPrice = [{
     symbol: string;
     price: number;
@@ -20,7 +13,6 @@ export function useStockManagement() {
     const [price, setPrice] = useState<number>(0);
 	const [symbol, setSymbol] = useState<string>("");
 	const [open, setOpen] = useState(false);
-	// const [boughtStock, setBoughtStock] = useState<boughtStock[]>([]);
 	const [hasStock, setHasStock] = useState<boolean>(false);
 	const [buyAmount, setButAmount] = useState<number>(0);
 	const [sellAmount, setSellAmount] = useState<number>(0);
