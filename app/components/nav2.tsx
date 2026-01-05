@@ -1,116 +1,195 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { motion, useMotionValue, useTransform } from "framer-motion"
-import { useRef } from "react"
-import { LuHouse, LuBook, LuCoins, LuSun, LuMoon } from "react-icons/lu"
-import ToggleBtn from "./toggleBtn"
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
+import { useRef } from "react";
+import {
+	LuHouse,
+	LuBook,
+	LuCoins,
+	LuSun,
+	LuMoon,
+	LuCircle,
+} from "react-icons/lu";
+import { useTheme } from "next-themes";
+import { Box, HStack } from "@chakra-ui/react";
 
 const items = [
-  { href: "/", icon: LuHouse, label: "Home" },
-  { href: "/Project", icon: LuBook, label: "Project" },
-  { href: "/StockExchangeTest", icon: LuCoins, label: "Stock Exchange" },
-  { type: "theme", icon: LuSun, label: "Theme" },
-]
+	{ href: "/", icon: LuHouse, label: "Home" },
+	{ href: "/Project", icon: LuBook, label: "Project" },
+	{ href: "/StockExchangeTest", icon: LuCoins, label: "Stock Exchange" },
+	{ type: "divider" },
+	{ type: "theme", icon: LuSun, label: "Theme" },
+];
 
 export default function DockNavbar() {
-  const mouseX = useMotionValue(Infinity)
-  const pathname = usePathname()
+	const mouseX = useMotionValue(Infinity);
+	const pathname = usePathname();
 
-  return (
-    <nav className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
-      <motion.div
-        onMouseMove={(e) => mouseX.set(e.clientX)}
-        onMouseLeave={() => mouseX.set(Infinity)}
-        className="
+	return (
+		<nav className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+			<motion.div
+				onMouseMove={(e) => mouseX.set(e.clientX)}
+				onMouseLeave={() => mouseX.set(Infinity)}
+				className="
           flex items-end gap-1
           backdrop-blur-xl bg-white/15
           rounded-full shadow-xl
-          p-3
+          px-3 pt-5 pb-3
+          h-full
         "
-      >
-        {items.map((item, i) => (
-          <DockItem
-            key={i}
-            item={item}
-            mouseX={mouseX}
-            active={pathname === item.href}
-          />
-        ))}
-      </motion.div>
-    </nav>
-  )
+			>
+				{items.map((item, i) => {
+					if (item.type === "divider") {
+						return (
+							<Box
+								key="divider"
+								className="w-px h-8.5 mb-2 bg-white/50"
+							/>
+						);
+					}
+
+					return (
+						<DockItem
+							key={item.href ?? item.type ?? i}
+							item={item}
+							mouseX={mouseX}
+							active={pathname === item.href}
+						/>
+					);
+				})}
+			</motion.div>
+		</nav>
+	);
 }
 
 /* ---------------------------------- */
 
 function DockItem({ item, mouseX, active }: any) {
-  const ref = useRef<HTMLDivElement>(null)
+	const ref = useRef<HTMLDivElement>(null);
+	const { theme, setTheme, resolvedTheme } = useTheme();
 
-  const distance = useTransform(mouseX, (x: number) => {
-    const bounds = ref.current?.getBoundingClientRect()
-    if (!bounds) return Infinity
-    return x - (bounds.left + bounds.width / 2)
-  })
+	const toggleTheme = () => {
+		setTheme(theme === "dark" ? "light" : "dark");
+	};
 
-  const baseSize = 48
+	const distance = useTransform(mouseX, (x: number) => {
+		const bounds = ref.current?.getBoundingClientRect();
+		if (!bounds) return Infinity;
+		return x - (bounds.left + bounds.width / 2);
+	});
 
-  const size = useTransform(distance, [-80, 0, 80], [48, 80, 48])
-  const y = useTransform(size, (v) => -(v - baseSize) / 2)
-  const padding = useTransform(distance, [-80, 0, 80], [10, 25, 10])
+	const baseSize = 48;
 
-  const labelOpacity = useTransform(distance, [-40, 0, 40], [0, 1, 0])
-  const labelY = useTransform(distance, [-40, 0, 40], [8, 0, 8])
+	/* ---------- SIZE ---------- */
+	const rawSize = useTransform(distance, [-120, 0, 120], [48, 84, 48]);
+	const size = useSpring(rawSize, {
+		stiffness: 300,
+		damping: 25,
+		mass: 0.4,
+	});
 
-  return (
-    <motion.div
-      ref={ref}
-      style={{ width: size, y }}
-      className="relative flex items-center justify-center h-[5dvh]"
-    >
-      {/* Label */}
-      <motion.div
-        style={{ opacity: labelOpacity, y: labelY }}
-        className="
+	/* ---------- Y FLOAT ---------- */
+	const rawY = useTransform(size, (v) => -(v - baseSize) / 2);
+	const y = useSpring(rawY, {
+		stiffness: 300,
+		damping: 30,
+	});
+
+	/* ---------- PADDING ---------- */
+	const rawPadding = useTransform(distance, [-120, 0, 120], [10, 26, 10]);
+	const padding = useSpring(rawPadding, {
+		stiffness: 300,
+		damping: 25,
+	});
+
+	/* ---------- LABEL ---------- */
+	const labelOpacity = useSpring(
+		useTransform(distance, [-60, 0, 60], [0, 1, 0]),
+		{ stiffness: 250, damping: 20 }
+	);
+
+	const labelY = useSpring(
+		useTransform(distance, [-60, 0, 60], [10, 0, 10]),
+		{ stiffness: 250, damping: 20 }
+	);
+
+	return (
+		<motion.div
+			ref={ref}
+			style={{ width: size, y }}
+			className="relative flex items-center justify-center h-[5dvh]"
+		>
+			{/* Label */}
+			<motion.div
+				style={{ opacity: labelOpacity, y: labelY }}
+				className="
           absolute -top-12
           px-3 py-1 text-xs font-medium
           rounded-md bg-black/80 text-white
           whitespace-nowrap pointer-events-none
           backdrop-blur-md
         "
-      >
-        {item.label}
-      </motion.div>
+			>
+				{item.label}
+			</motion.div>
 
-      {/* Theme toggle */}
-      {item.type === "theme" ? (
-        <motion.div
-          style={{ padding }}
-          className="
-            rounded-full
-            flex items-center justify-center
-            bg-zinc-700 text-white
-            cursor-pointer
-          "
-        >
-          <ToggleBtn/>
-        </motion.div>
-      ) : (
-        <Link href={item.href}>
-          <motion.div
-            style={{ padding }}
-            className={`
+			{/* Theme toggle */}
+			{item.type === "theme" ? (
+				// <Box className="flex flex-row items-center h-full gap-1">
+				//   <Box className="w-px h-full mb-2" bg="gray"/>
+				<motion.div
+					onClick={toggleTheme}
+					style={{ padding }}
+					whileHover={{ scale: 1.05 }}
+					whileTap={{ scale: 0.95 }}
+					className="
               rounded-full
               flex items-center justify-center
-              transition-colors
+              bg-zinc-700 text-white
+              cursor-pointer
+              mb-2
+            "
+				>
+					<button>
+						{resolvedTheme === "dark" ? (
+							<LuMoon size={24} className="cursor-pointer" />
+						) : (
+							<LuSun size={24} className="cursor-pointer" />
+						)}
+					</button>
+				</motion.div>
+			) : (
+				// </Box>
+				<Link
+					href={item.href}
+					className="flex flex-col items-center gap-1"
+				>
+					<motion.div
+						style={{ padding }}
+						layout
+						transition={{
+							layout: {
+								type: "spring",
+								stiffness: 400,
+								damping: 30,
+							},
+						}}
+						whileHover={{ scale: 1.05 }}
+						whileTap={{ scale: 0.95 }}
+						className={`
+              rounded-full
+              flex items-center justify-center
+              transition-colors duration-300
               ${active ? "bg-white text-black" : "bg-zinc-700 text-white"}
             `}
-          >
-            <item.icon size={24} />
-          </motion.div>
-        </Link>
-      )}
-    </motion.div>
-  )
+					>
+						<item.icon size={24} />
+					</motion.div>
+					{active ? <LuCircle size={4} /> : <Box h={2}></Box>}
+				</Link>
+			)}
+		</motion.div>
+	);
 }

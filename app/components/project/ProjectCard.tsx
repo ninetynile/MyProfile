@@ -26,7 +26,7 @@ export default function ProjectCard({
       minH="3/5"
       maxH="3/5"
       overflow="hidden"
-      className="shadow-[15px_15px_30px_rgb(25,25,25),-15px_-15px_30px_rgb(60,60,60)]"
+      // className="shadow-[15px_15px_30px_rgb(25,25,25),-15px_-15px_30px_rgb(60,60,60)]"
     >
       <Image
         src={image}
@@ -50,9 +50,9 @@ export default function ProjectCard({
 
       <Card.Footer gap="2">
         <Box className="flex flex-row items-center justify-between w-full">
-          <Link href={href} target="_blank">
+          {/* <Link href={href} target="_blank">
             <Button variant="solid">Visit</Button>
-          </Link>
+          </Link> */}
           <Badge variant="outline" colorPalette="red" size="sm">{current_status}</Badge>
         </Box>
       </Card.Footer>

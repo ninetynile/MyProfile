@@ -2,11 +2,13 @@
 
 import { Box, Timeline, Text, VStack, HStack } from "@chakra-ui/react";
 import { motion } from "framer-motion";
+import { useTheme } from "next-themes"
 import Image from "next/image"
 import ComputerImg from "../../../public/computer-station-removebg-preview.png"
 const NAVBAR_HEIGHT = 80;
 
 export default function experience() {
+	const { theme, setTheme, resolvedTheme } = useTheme()
 	const containerVariants = {
 		hidden: {},
 		show: {
@@ -41,17 +43,16 @@ export default function experience() {
 				amount: 0.3,
 			}}
 			transition={{ duration: 0.6, ease: "easeOut" }}
-			className="
+			className={`
 				h-dvh rounded-4xl max-w-full w-full
 				flex flex-row max-sm:flex-col
 				items-center justify-evenly
 				py-20 px-20 max-sm:px-10
-
-				bg-white text-black
-				dark:bg-black dark:text-white
-
+				
+				${resolvedTheme !== "dark" ? "bg-gray-300 text-black" : "bg-black text-white"}
+				
 				transition-colors duration-300
-			"
+			`}
 		>
 			<Box className="flex flex-col items-start justify-start">
 				{/* EXPERIENCE */}

@@ -20,7 +20,7 @@ export default function Home() {
 	const [showTop, setShowTop] = useState(false);
 
 	const viewportRef = useRef<HTMLDivElement | null>(null);
-	const MotionButton = motion(Button);
+	const MotionButton = motion.create(Button);
 
 	// 🔥 detect scroll
 	useEffect(() => {
@@ -47,11 +47,11 @@ export default function Home() {
 			<ScrollArea.Viewport ref={viewportRef}>
 				<ScrollArea.Content>
 					<Box className="min-h-dvh w-full flex flex-col items-center justify-center overflow-hidden">
-						<main className="flex flex-col items-center justify-center w-full gap-10 text-white min-h-[90dvh]">
-							<Text fontSize="2xl">Hello, I'm</Text>
+						<main className="flex flex-col items-center justify-center w-full gap-10 min-h-[90dvh]">
+							<Text fontSize="2xl" className="select-none">Hello, I'm</Text>
 
 							<Box className="flex flex-col justify-center items-center gap-2">
-								<Text className="text-[80px] max-sm:text-[34px]">
+								<Text className="text-[80px] max-sm:text-[34px] select-none">
 									PECHDANAI SAEPONG
 								</Text>
 								<Box className="flex flex-row items-center text-[20px]">

@@ -8,6 +8,8 @@ import { Button, Text, Box } from "@chakra-ui/react";
 import { Clipboard, IconButton } from "@chakra-ui/react";
 import Link from "next/link";
 import { FaLinkedin } from "react-icons/fa";
+import { useTheme } from "next-themes";
+
 
 type GlassDrawerProps = {
 	open: boolean;
@@ -16,6 +18,7 @@ type GlassDrawerProps = {
 
 export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
 	const [mounted, setMounted] = useState(false);
+	const { theme, setTheme, resolvedTheme } = useTheme();
 
 	useEffect(() => {
 		setMounted(true);
@@ -48,18 +51,21 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
             onClick={() => setOpen(false)}
           /> */}
 
-          <motion.div
-            className="fixed inset-0 z-999 pointer-events-none bg-black/50"
-            initial={{ y: "-100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "-100%" }}
-            transition={{ duration: 0.35, ease: "easeInOut" }}
-          >
+					<motion.div
+						className={`fixed inset-0 z-999 pointer-events-none ${resolvedTheme === "dark" ?'bg-black/50' : 'bg-white/50'}`}
+						initial={{ y: "-100%" }}
+						animate={{ y: 0 }}
+						exit={{ y: "-100%" }}
+						transition={{ duration: 0.35, ease: "easeInOut" }}
+					>
 						<div
-          className="h-full w-full bg-black/10 backdrop-blur-sm shadow-2xl
+							className="h-full w-full bg-black/10 backdrop-blur-sm shadow-2xl
                      flex flex-col justify-center pointer-events-auto"
-          onClick={(e) => {e.stopPropagation(); setOpen(false);}}
-        >
+							onClick={(e) => {
+								e.stopPropagation();
+								setOpen(false);
+							}}
+						>
 							<div className="fixed top-0 right-0 p-4">
 								<Button
 									onClick={() => setOpen(false)}
@@ -70,19 +76,27 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
 								</Button>
 							</div>
 
-							<div className="flex w-full flex-col justify-center items-center gap-10" tabIndex={0} >
+							<div
+								className="flex w-full flex-col justify-center items-center gap-10"
+								tabIndex={0}
+							>
 								<Box className="flex flex-col gap-5 max-sm:gap-3 min-w-1/3 max-sm:min-w-9/10">
-									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[28px]">Email <LuMail /></Box>
-									<Box
-										className="flex flex-row gap-2 text-[32px] max-sm:text-[20px] items-center"
-									>
+									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[28px]">
+										Email <LuMail />
+									</Box>
+									<Box className="flex flex-row gap-2 text-[32px] max-sm:text-[20px] items-center">
 										Pechdanai.sp@gmail.com
 										<Clipboard.Root value="pechdanai.sp@gmail.com">
 											<Clipboard.Trigger asChild>
-												<IconButton 
+												<IconButton
 													variant="surface"
-                          size={{ base: "sm", md: "md" }}
-                          onClick={(e) => e.stopPropagation()}
+													size={{
+														base: "sm",
+														md: "md",
+													}}
+													onClick={(e) =>
+														e.stopPropagation()
+													}
 												>
 													<Clipboard.Indicator />
 												</IconButton>
@@ -91,18 +105,24 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
 									</Box>
 								</Box>
 
-                <Box className="flex flex-col gap-5 max-sm:gap-3 min-w-1/3 max-sm:min-w-9/10">
-									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[28px]">Phone<LuPhone /></Box>
-									<Box
-										className="flex flex-row gap-2 text-[32px] max-sm:text-[20px] items-center"
-									>
+								<Box className="flex flex-col gap-5 max-sm:gap-3 min-w-1/3 max-sm:min-w-9/10">
+									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[28px]">
+										Phone
+										<LuPhone />
+									</Box>
+									<Box className="flex flex-row gap-2 text-[32px] max-sm:text-[20px] items-center">
 										+66 096-161-3959
 										<Clipboard.Root value="0961613959">
 											<Clipboard.Trigger asChild>
 												<IconButton
 													variant="surface"
-													size={{ base: "sm", md: "md" }}
-                          onClick={(e) => e.stopPropagation()}
+													size={{
+														base: "sm",
+														md: "md",
+													}}
+													onClick={(e) =>
+														e.stopPropagation()
+													}
 												>
 													<Clipboard.Indicator />
 												</IconButton>
@@ -112,11 +132,17 @@ export default function GlassDrawer({ open, setOpen }: GlassDrawerProps) {
 								</Box>
 
 								<Box className="flex flex-col gap-5 max-sm:gap-3 min-w-1/3 max-sm:min-w-9/10">
-									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[28px]">LinkedIn <FaLinkedin /></Box>
-									<Box
-										className="flex flex-row gap-2 text-[32px] max-sm:text-[20px] items-center" 
-									>
-										<Link href="https://www.linkedin.com/in/pechdanai-saepong/" target="_blank" className="border-b">Pechdanai LinkedIn</Link>
+									<Box className="flex flex-row gap-2 items-center text-[44px] max-sm:text-[28px]">
+										LinkedIn <FaLinkedin />
+									</Box>
+									<Box className="flex flex-row gap-2 text-[32px] max-sm:text-[20px] items-center">
+										<Link
+											href="https://www.linkedin.com/in/pechdanai-saepong/"
+											target="_blank"
+											className="border-b"
+										>
+											Pechdanai LinkedIn
+										</Link>
 									</Box>
 								</Box>
 							</div>
