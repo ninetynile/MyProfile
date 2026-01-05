@@ -1,12 +1,6 @@
 "use client";
 
-import {
-	Text,
-	Button,
-	Box,
-	ScrollArea,
-	IconButton,
-} from "@chakra-ui/react";
+import { Text, Button, Box, ScrollArea, IconButton } from "@chakra-ui/react";
 import { TypeAnimation } from "react-type-animation";
 import { LuArrowDownToLine, LuArrowUp } from "react-icons/lu";
 import { useEffect, useRef, useState } from "react";
@@ -43,12 +37,14 @@ export default function Home() {
 	};
 
 	return (
-		<ScrollArea.Root height="100dvh" max-w="100%" >
+		<ScrollArea.Root height="100dvh" max-w="100%">
 			<ScrollArea.Viewport ref={viewportRef}>
 				<ScrollArea.Content>
 					<Box className="min-h-dvh w-full flex flex-col items-center justify-center overflow-hidden">
 						<main className="flex flex-col items-center justify-center w-full gap-10 min-h-[90dvh]">
-							<Text fontSize="2xl" className="select-none">Hello, I'm</Text>
+							<Text fontSize="2xl" className="select-none">
+								Hello, I'm
+							</Text>
 
 							<Box className="flex flex-col justify-center items-center gap-2">
 								<Text className="text-[80px] max-sm:text-[34px] select-none">
@@ -61,16 +57,19 @@ export default function Home() {
 							</Box>
 
 							<TypeAnimation
-								sequence={["Full Stack Developer", 1000, "", 1000]}
+								sequence={[
+									"Full Stack Developer",
+									1000,
+									"",
+									1000,
+								]}
 								speed={30}
 								repeat={Infinity}
 								className="text-[40px] max-sm:text-[20px]"
 							/>
 
-							<Box className="flex gap-2 max-sm:flex-col">
-								<MotionButton
-									colorScheme="teal"
-									size="lg"
+							<Box className="flex gap-2 max-sm:flex-col max-w:[30dvw]">
+								<motion.div
 									style={{ willChange: "transform, opacity" }}
 									initial={{ x: -80, opacity: 0 }}
 									whileInView={{ x: 0, opacity: 1 }}
@@ -78,20 +77,26 @@ export default function Home() {
 										once: false,
 										amount: 0.3,
 									}}
-									transition={{ duration: 0.6, ease: "easeOut" }}
-									onClick={() =>
-										window.open(
-											"https://simple-node-livid.vercel.app/api/download/resume",
-											"_blank"
-										)
-									}
+									transition={{
+										duration: 0.6,
+										ease: "easeOut",
+									}}
 								>
-									Download Resume <LuArrowDownToLine />
-								</MotionButton>
+									<Button
+										colorScheme="teal"
+										size="lg"
+										onClick={() =>
+											window.open(
+												"https://simple-node-livid.vercel.app/api/download/resume",
+												"_blank"
+											)
+										}
+									>
+										Download Resume <LuArrowDownToLine />
+									</Button>
+								</motion.div>
 
-								<MotionButton
-									variant="outline"
-									size="lg"
+								<motion.div
 									style={{ willChange: "transform, opacity" }}
 									initial={{ x: 80, opacity: 0 }}
 									whileInView={{ x: 0, opacity: 1 }}
@@ -99,11 +104,20 @@ export default function Home() {
 										once: false,
 										amount: 0.3,
 									}}
-									transition={{ duration: 0.6, ease: "easeOut" }}
-									onClick={() => setOpen(true)}
+									transition={{
+										duration: 0.6,
+										ease: "easeOut",
+									}}
 								>
-									Contact Me <LuArrowUpRight />
-								</MotionButton>
+									<Button
+										colorScheme="teal"
+										size="lg"
+										onClick={() => setOpen(true)}
+										width="full"
+									>
+										Contact Me <LuArrowUpRight />
+									</Button>
+								</motion.div>
 
 								<GlassDrawer open={open} setOpen={setOpen} />
 							</Box>
@@ -131,13 +145,14 @@ export default function Home() {
 			>
 				<IconButton
 					aria-label="Scroll to top"
-					
 					colorScheme="teal"
 					size="lg"
 					borderRadius="full"
 					onClick={scrollToTop}
 					boxShadow="lg"
-				><LuArrowUp /></IconButton>
+				>
+					<LuArrowUp />
+				</IconButton>
 			</motion.div>
 		</ScrollArea.Root>
 	);
