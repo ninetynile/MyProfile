@@ -61,6 +61,7 @@ export default function DockNavbar() {
 							item={item}
 							mouseX={mouseX}
 							active={pathname === item.href}
+							open={open}
 						/>
 					);
 				})}
@@ -86,6 +87,7 @@ export default function DockNavbar() {
 								item={item}
 								mouseX={mouseX}
 								active={pathname === item.href}
+								open={open}
 							/>
 						);
 					})}
@@ -97,7 +99,7 @@ export default function DockNavbar() {
 
 /* ---------------------------------- */
 
-function DockItem({ item, mouseX, active }: any) {
+function DockItem({ item, mouseX, active, open }: any) {
 	const ref = useRef<HTMLDivElement>(null);
 	const { theme, setTheme, resolvedTheme } = useTheme();
 
@@ -176,7 +178,8 @@ function DockItem({ item, mouseX, active }: any) {
 					className="
               rounded-full
               flex items-center justify-center
-              bg-zinc-700 
+              bg-zinc-700 text-white
+              transition-colors duration-300
               cursor-pointer
               mb-2
             "
@@ -216,7 +219,7 @@ function DockItem({ item, mouseX, active }: any) {
 					>
 						<item.icon size={24} />
 					</motion.div>
-					{active ? <LuCircle size={4} /> : <Box h={2}></Box>}
+					{!open && <>{active ? <LuCircle size={4} /> : <Box h={2}></Box>}</>}
 				</Link>
 			)}
 		</motion.div>
