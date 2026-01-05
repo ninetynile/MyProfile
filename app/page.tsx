@@ -71,8 +71,13 @@ export default function Home() {
 								<MotionButton
 									colorScheme="teal"
 									size="lg"
-									initial={{ x: -60, opacity: 0 }}
-									animate={{ x: 0, opacity: 1 }}
+									initial={{ x: -80, opacity: 0 }}
+									whileInView={{ x: 0, opacity: 1 }}
+									viewport={{
+										once: false,
+										amount: 0.3,
+									}}
+									transition={{ duration: 0.6, ease: "easeOut" }}
 									onClick={() =>
 										window.open(
 											"https://simple-node-livid.vercel.app/api/download/resume",
@@ -86,8 +91,13 @@ export default function Home() {
 								<MotionButton
 									variant="outline"
 									size="lg"
-									initial={{ x: 60, opacity: 0 }}
-									animate={{ x: 0, opacity: 1 }}
+									initial={{ x: 80, opacity: 0 }}
+									whileInView={{ x: 0, opacity: 1 }}
+									viewport={{
+										once: false,
+										amount: 0.3,
+									}}
+									transition={{ duration: 0.6, ease: "easeOut" }}
 									onClick={() => setOpen(true)}
 								>
 									Contact Me <LuArrowUpRight />
