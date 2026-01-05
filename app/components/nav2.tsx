@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
@@ -11,6 +12,8 @@ import {
 	LuSun,
 	LuMoon,
 	LuCircle,
+	LuAlignJustify,
+	LuX
 } from "react-icons/lu";
 import { useTheme } from "next-themes";
 import { Box, HStack } from "@chakra-ui/react";
@@ -26,19 +29,21 @@ const items = [
 export default function DockNavbar() {
 	const mouseX = useMotionValue(Infinity);
 	const pathname = usePathname();
+	const [open, setOpen] = useState(false);
+	const { theme, setTheme, resolvedTheme } = useTheme();
 
 	return (
-		<nav className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+		<nav className="fixed md:bottom-6 md:left-1/2 md:-translate-x-1/2 z-50 max-md:top-2 max-md:right-3">
 			<motion.div
 				onMouseMove={(e) => mouseX.set(e.clientX)}
 				onMouseLeave={() => mouseX.set(Infinity)}
 				className="
-          flex items-end gap-1
-          backdrop-blur-xl bg-white/15
-          rounded-full shadow-xl
-          px-3 pt-5 pb-3
-          h-full
-        "
+					hidden md:flex items-end gap-1
+					backdrop-blur-xl bg-white/15
+					rounded-full shadow-xl
+					px-3 pt-5 pb-3
+					h-full
+				"
 			>
 				{items.map((item, i) => {
 					if (item.type === "divider") {
@@ -60,6 +65,32 @@ export default function DockNavbar() {
 					);
 				})}
 			</motion.div>
+
+			<Box
+				onClick={() => setOpen(!open)}
+				className="md:hidden text-xl p-4 rounded-full bg-black/30"
+			>
+				{open ? <LuX /> : <LuAlignJustify />}
+			</Box>
+
+			{open && (
+				<div className="md:hidden flex flex-col items-center gap-2 mt-4">
+					{items.map((item, i) => {
+						if (item.type === "divider") {
+							return 
+						}
+
+						return (
+							<DockItem
+								key={item.href ?? item.type ?? i}
+								item={item}
+								mouseX={mouseX}
+								active={pathname === item.href}
+							/>
+						);
+					})}
+				</div>
+			)}
 		</nav>
 	);
 }
@@ -137,8 +168,6 @@ function DockItem({ item, mouseX, active }: any) {
 
 			{/* Theme toggle */}
 			{item.type === "theme" ? (
-				// <Box className="flex flex-row items-center h-full gap-1">
-				//   <Box className="w-px h-full mb-2" bg="gray"/>
 				<motion.div
 					onClick={toggleTheme}
 					style={{ padding }}
@@ -147,7 +176,7 @@ function DockItem({ item, mouseX, active }: any) {
 					className="
               rounded-full
               flex items-center justify-center
-              bg-zinc-700 text-white
+              bg-zinc-700 
               cursor-pointer
               mb-2
             "

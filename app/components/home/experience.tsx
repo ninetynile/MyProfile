@@ -44,7 +44,7 @@ export default function experience() {
 			}}
 			transition={{ duration: 0.6, ease: "easeOut" }}
 			className={`
-				h-dvh rounded-4xl max-w-full w-full
+				h-dvh max-w-full w-full
 				flex flex-row max-sm:flex-col
 				items-center justify-evenly
 				py-20 px-20 max-sm:px-10
