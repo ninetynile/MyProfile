@@ -71,6 +71,7 @@ export default function Home() {
 								<MotionButton
 									colorScheme="teal"
 									size="lg"
+									style={{ willChange: "transform, opacity" }}
 									initial={{ x: -80, opacity: 0 }}
 									whileInView={{ x: 0, opacity: 1 }}
 									viewport={{
@@ -91,6 +92,7 @@ export default function Home() {
 								<MotionButton
 									variant="outline"
 									size="lg"
+									style={{ willChange: "transform, opacity" }}
 									initial={{ x: 80, opacity: 0 }}
 									whileInView={{ x: 0, opacity: 1 }}
 									viewport={{
