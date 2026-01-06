@@ -50,9 +50,9 @@ export default function ProjectCard({
 
       <Card.Footer gap="2">
         <Box className="flex flex-row items-center justify-between w-full">
-          {/* <Link href={href} target="_blank">
+          <Link href={href} target="_blank">
             <Button variant="solid">Visit</Button>
-          </Link> */}
+          </Link>
           <Badge variant="outline" colorPalette="red" size="sm">{current_status}</Badge>
         </Box>
       </Card.Footer>
