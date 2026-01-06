@@ -111,6 +111,7 @@ export default function Home() {
 								>
 									<Button
 										colorScheme="teal"
+										variant="outline"
 										size="lg"
 										onClick={() => setOpen(true)}
 										width="full"
