@@ -2,11 +2,33 @@
   "name": "my-next-app",
   "version": "0.1.0",
   "private": true,
+  "main": "electron/dist/main.js",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev:web": "next dev",
+    "build:web": "NODE_ENV=production next build",
+
+    "build:electron": "tsc -p electron",
+
+    "dev:desktop": "npm run build:electron && electron .",
+    "dev": "npx concurrently \"npm run dev:web\" \"npm run dev:desktop\"",
+
+    "build:desktop": "npm run build:web && npm run build:electron && electron-builder",
+    "dist": "npm run build:desktop",
     "start": "next start",
     "lint": "eslint"
+  },
+  "build": {
+    "appId": "com.yourcompany.yourapp",
+    "productName": "MyApp",
+    "files": [
+      "electron/dist/**/*",
+      ".next/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    }
   },
   "dependencies": {
     "@chakra-ui/react": "^3.30.0",
@@ -28,6 +50,8 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
     "eslint": "^9",
     "eslint-config-next": "16.0.10",
     "tailwind-scrollbar": "^4.0.2",

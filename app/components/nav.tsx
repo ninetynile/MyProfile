@@ -5,10 +5,26 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import { Box, Flex, Text } from "@chakra-ui/react";
+import { useTheme } from "next-themes";
+import {
+  LuHouse,
+  LuBook,
+  LuCoins,
+  LuSun,
+  LuMoon,
+  LuCircle,
+  LuAlignJustify,
+  LuX
+} from "react-icons/lu";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const { theme, setTheme, resolvedTheme } = useTheme();
+
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  };
 
   const linkClass = (href: string) =>
   clsx(
@@ -22,11 +38,11 @@ export default function Navbar() {
   );
 
   return (
-    <nav className="bg-slate-200/20 text-white w-[calc(100dvw-2rem)] fixed mt-4 mx-4 rounded-3xl backdrop-blur-sm z-10">
+    <nav className={` text-white w-[calc(100dvw-2rem)] fixed mt-4 mx-4 rounded-3xl backdrop-blur-sm z-10 ${resolvedTheme === 'dark' ? 'bg-slate-200/20' : 'bg-black/50'}`}>
       {/* Top bar */}
-      <div className="h-14 flex items-center justify-start max-sm:justify-between gap-8 px-4">
+      <div className="h-14 flex items-center justify-between max-sm:justify-start gap-8 px-4">
         <Link
-          href="/"
+          href="/TestPage"
           className="
             group
             flex items-center
@@ -86,6 +102,14 @@ export default function Navbar() {
             StockExchangeTest
           </Link>
         </div>
+
+        <button onClick={toggleTheme} className="max-sm:ml-auto">
+          {resolvedTheme === "dark" ? (
+            <LuMoon size={24} className="cursor-pointer" />
+          ) : (
+            <LuSun size={24} className="cursor-pointer" />
+          )}
+        </button>
 
         {/* Mobile toggle */}
         <button

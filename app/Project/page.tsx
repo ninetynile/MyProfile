@@ -43,7 +43,7 @@ const projects = [
     description:
       "This project is created to monitor lot transfer instructions.",
     image: "/project-image/Dispatch.jpeg",
-    href: "/",
+    href: "http://localhost:5173/",
 	current_status: 'internal',
 	stack: ['Vue3', 'JavaScript', 'Bootstrap5', 'DotNet5']
   },

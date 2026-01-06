@@ -13,9 +13,31 @@
 }
 
 :root {
-	--font-space-mono: 'Space Mono', monospace;
+  --font-space-mono: 'Space Mono', monospace;
+
+  /* cursor glow (light mode) */
+  --cursor-shadow-color: rgba(0, 255, 242, 0.281);
 }
+
+html.dark {
+  /* cursor glow (dark mode) */
+  --cursor-shadow-color: rgba(0, 0, 0, 0.35);
+}
+
 
 body {
 	font-family: var(--font-space-mono);
+  cursor: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    120px at var(--cx) var(--cy),
+    var(--cursor-shadow-color),
+    transparent 60%
+  );
+  pointer-events: none;
 }
