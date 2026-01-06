@@ -47,7 +47,7 @@ export default function experience() {
 				h-dvh max-w-full w-full
 				flex flex-row max-sm:flex-col
 				items-center justify-evenly
-				py-20 px-20 max-md:py-25 max-sm:px-10
+				py-25 px-20  max-sm:px-10 max-sm:py-20
 				
 				${resolvedTheme !== "dark" ? "bg-gray-300 text-black" : "bg-black text-white"}
 				
