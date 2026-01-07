@@ -61,7 +61,7 @@ export default function CursorFollow() {
 	};
 
 	return (
-		<ScrollArea.Root height="100dvh" max-w="100%">
+		<ScrollArea.Root height="100dvh" max-w="100%" >
 			<ScrollArea.Viewport ref={viewportRef}>
 				<ScrollArea.Content>
 					<Box className="min-h-dvh w-full flex flex-col items-center justify-center overflow-hidden">
@@ -110,16 +110,17 @@ export function animeCard(
   animeList: any[]
 ) {
   return (
-    <Box className="flex flex-row flex-wrap gap-5 justify-evenly" paddingInline={{base: "20px", sm: ""}}>
+    <Box className="grid grid-cols-5 gap-4 place-content-around max-sm:grid-cols-2" paddingInline={{base: "20px", sm: ""}}>
+    {/* <Box className="flex flex-row flex-wrap gap-5 justify-evenly" paddingInline={{base: "20px", sm: ""}}> */}
       {animeList.map((anime, index) => (
-        <Card.Root maxW={{ base: "100%", sm: "1/6" }} minW={{ base: "100%", sm: "1/6" }} overflow="hidden" key={index} variant="elevated">
+        <Card.Root maxW={{ base: "100%" }} minW={{ base: "100%" }} overflow="hidden" key={index} variant="elevated">
           <Image
             src={anime.images.jpg.image_url}
             alt={`${anime.title}-image`}
           />
           <Card.Body gap="2">
-            <Card.Title>{anime.title}</Card.Title>
-            <Card.Description className="line-clamp-3">
+            <Card.Title fontSize={14}>{anime.title}</Card.Title>
+            <Card.Description className="line-clamp-3" fontSize={12}>
               {anime.synopsis}
             </Card.Description>
           </Card.Body>

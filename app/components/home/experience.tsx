@@ -171,7 +171,7 @@ export default function experience() {
 					<Box
 						position="relative"
 						w="100%"
-						h={{ base: "220px", sm: "260px", md: "100%" }} // 🔥 CRITICAL
+						h={{ base: "220px", sm: "260px", md: "100%" }} 
 						overflow="hidden"
 						borderRadius="lg"
 					>
