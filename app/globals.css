@@ -26,8 +26,20 @@ html.dark {
 
 
 body {
-	font-family: var(--font-space-mono);
-  cursor: none;
+  font-family: var(--font-space-mono);
+}
+
+/* Devices with mouse / trackpad */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
 }
 
 body::after {
