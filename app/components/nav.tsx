@@ -117,14 +117,14 @@ export default function Navbar() {
           className="md:hidden text-xl"
           aria-label="Toggle menu"
         >
-          ☰
+          <LuAlignJustify />
         </button>
       </div>
 
       {/* Mobile menu */}
       {open && (
         <div className="md:hidden border-t border-white/20">
-          <div className="flex flex-col gap-4 px-4 py-3">
+          <div className="flex flex-col justify-center items-center gap-4 px-4 py-3">
             <Link
               href="/"
               className={linkClass("/")}
