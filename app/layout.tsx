@@ -73,7 +73,7 @@ export default function RootLayout({
 		ctx.lineJoin = "round";
 
 		const isDark = isDarkMode();
-		const color = isDark ? "0,255,140" : "0,0,0";
+		const color = isDark ? "255,255,255" : "0,0,0";
 
 		for (let i = 1; i < trail.length; i++) {
 		const p1 = trail[i - 1];
