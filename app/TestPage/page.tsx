@@ -112,7 +112,7 @@ export function animeCard(
   return (
     <Box className="flex flex-row flex-wrap gap-5 justify-evenly" paddingInline={{base: "20px", sm: ""}}>
       {animeList.map((anime, index) => (
-        <Card.Root maxW={{ base: "100%", sm: "1/6" }} minW="1/6" overflow="hidden" key={index} variant="elevated">
+        <Card.Root maxW={{ base: "100%", sm: "1/6" }} minW={{ base: "100%", sm: "1/6" }} overflow="hidden" key={index} variant="elevated">
           <Image
             src={anime.images.jpg.image_url}
             alt={`${anime.title}-image`}
