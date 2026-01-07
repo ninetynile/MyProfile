@@ -6,12 +6,9 @@
   "scripts": {
     "dev:web": "next dev",
     "build:web": "NODE_ENV=production next build",
-
     "build:electron": "tsc -p electron",
-
     "dev:desktop": "npm run build:electron && electron .",
     "dev": "npx concurrently \"npm run dev:web\" \"npm run dev:desktop\"",
-
     "build:desktop": "npm run build:web && npm run build:electron && electron-builder",
     "dist": "npm run build:desktop",
     "start": "next start",
@@ -46,6 +43,7 @@
     "zustand": "^5.0.9"
   },
   "devDependencies": {
+    "@tailwindcss/line-clamp": "^0.4.4",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

@@ -26,7 +26,7 @@ export default function ProjectCard({
       minH="3/5"
       maxH="3/5"
       overflow="hidden"
-      // className="shadow-[15px_15px_30px_rgb(25,25,25),-15px_-15px_30px_rgb(60,60,60)]"
+      variant="elevated"
     >
       <Image
         src={image}
