@@ -27,82 +27,90 @@ export default function RootLayout({
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 
 	const isDarkMode = () =>
-	document.documentElement.classList.contains("dark");
+		document.documentElement.classList.contains("dark");
 
 	useEffect(() => {
-	if (!canvasRef.current) return;
+		if (!canvasRef.current) return;
 
-	// 🚫 Skip on mobile / touch devices
-	if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-		return;
-	}
-
-	const canvas = canvasRef.current;
-	const ctx = canvas.getContext("2d")!;
-	let w = (canvas.width = window.innerWidth);
-	let h = (canvas.height = window.innerHeight);
-
-	const trail: { x: number; y: number }[] = [];
-	const maxTrail = 20;
-
-	let mouseX = w / 2;
-	let mouseY = h / 2;
-
-	const resize = () => {
-		w = canvas.width = window.innerWidth;
-		h = canvas.height = window.innerHeight;
-	};
-
-	const onMouseMove = (e: MouseEvent) => {
-		mouseX = e.clientX;
-		mouseY = e.clientY;
-	};
-
-	window.addEventListener("resize", resize);
-	window.addEventListener("mousemove", onMouseMove);
-
-	let rafId: number;
-
-	const draw = () => {
-		ctx.clearRect(0, 0, w, h);
-
-		trail.push({ x: mouseX, y: mouseY });
-		if (trail.length > maxTrail) trail.shift();
-
-		ctx.lineCap = "round";
-		ctx.lineJoin = "round";
-
-		const isDark = isDarkMode();
-		const color = isDark ? "255,255,255" : "0,0,0";
-
-		for (let i = 1; i < trail.length; i++) {
-		const p1 = trail[i - 1];
-		const p2 = trail[i];
-
-		const alpha = i / trail.length;
-
-		ctx.beginPath();
-		ctx.moveTo(p1.x, p1.y);
-		ctx.lineTo(p2.x, p2.y);
-
-		ctx.strokeStyle = `rgba(${color}, ${alpha})`;
-		ctx.shadowColor = `rgba(${color}, ${alpha})`;
-		ctx.shadowBlur = isDark ? 14 : 6;
-		ctx.lineWidth = 10 * alpha;
-
-		ctx.stroke();
+		// 🚫 Skip on mobile / touch devices
+		if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+			return;
 		}
 
-		rafId = requestAnimationFrame(draw);
-	};
+		const canvas = canvasRef.current;
+		const ctx = canvas.getContext("2d")!;
+		let w = (canvas.width = window.innerWidth);
+		let h = (canvas.height = window.innerHeight);
 
-	draw();
+		const trail: { x: number; y: number }[] = [];
+		const maxTrail = 20;
 
-	return () => {
-		window.removeEventListener("resize", resize);
-		window.removeEventListener("mousemove", onMouseMove);
-		cancelAnimationFrame(rafId);
-	};
+		let mouseX = w / 2;
+		let mouseY = h / 2;
+
+		const resize = () => {
+			w = canvas.width = window.innerWidth;
+			h = canvas.height = window.innerHeight;
+		};
+
+		const onMouseMove = (e: MouseEvent) => {
+			mouseX = e.clientX;
+			mouseY = e.clientY;
+		};
+
+		window.addEventListener("resize", resize);
+		window.addEventListener("mousemove", onMouseMove);
+
+		let rafId: number;
+
+		const draw = () => {
+			ctx.clearRect(0, 0, w, h);
+
+			if (trail.length === 0) {
+				trail.push({ x: mouseX, y: mouseY });
+			} else {
+				const last = trail[trail.length - 1];
+				trail.push({
+					x: last.x + (mouseX - last.x) * 0.35,
+					y: last.y + (mouseY - last.y) * 0.35,
+				});
+			}
+			if (trail.length > maxTrail) trail.shift();
+
+			ctx.lineCap = "round";
+			ctx.lineJoin = "round";
+
+			const isDark = isDarkMode();
+			const color = isDark ? "255,255,255" : "0,0,0";
+
+			for (let i = 2; i < trail.length; i++) {
+				const p1 = trail[i - 1];
+				const p2 = trail[i];
+
+				const alpha = i / trail.length;
+
+				ctx.beginPath();
+				ctx.moveTo(p1.x, p1.y);
+				ctx.lineTo(p2.x, p2.y);
+
+				ctx.strokeStyle = `rgba(${color}, ${alpha})`;
+				ctx.shadowColor = `rgba(${color}, ${alpha})`;
+				ctx.shadowBlur = isDark ? 14 : 6;
+				ctx.lineWidth = 10 * alpha;
+
+				ctx.stroke();
+			}
+
+			rafId = requestAnimationFrame(draw);
+		};
+
+		draw();
+
+		return () => {
+			window.removeEventListener("resize", resize);
+			window.removeEventListener("mousemove", onMouseMove);
+			cancelAnimationFrame(rafId);
+		};
 	}, []);
 
 	// useEffect(() => {
