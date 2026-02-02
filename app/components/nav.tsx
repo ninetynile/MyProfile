@@ -95,9 +95,9 @@ export default function Navbar() {
           <Link href="/" className={linkClass("/")}>
             Home
           </Link>
-          <Link href="/Project" className={linkClass("/Project")}>
+          {/* <Link href="/Project" className={linkClass("/Project")}>
             Project
-          </Link>
+          </Link> */}
           {/* <Link href="/StockExchangeTest" className={linkClass("/StockExchangeTest")}>
             StockExchangeTest
           </Link> */}
