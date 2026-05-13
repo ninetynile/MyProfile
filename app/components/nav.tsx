@@ -132,13 +132,13 @@ export default function Navbar() {
             >
               Home
             </Link>
-            {/* <Link
+            <Link
               href="/Project"
               className={linkClass("/Project")}
               onClick={() => setOpen(false)}
             >
               Project
-            </Link> */}
+            </Link> 
             {/* <Link
               href="/StockExchangeTest"
               className={linkClass("/StockExchangeTest")}
