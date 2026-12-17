@@ -187,6 +187,7 @@ export default function RootLayout({
 				<Provider>
 					<Navbar />
 					<Box
+						paddingTop="14"
 						minH="100dvh"
 						bg={{ base: "white", _dark: "gray.700" }}
 						transition="background-color 0.3s"

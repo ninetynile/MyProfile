@@ -98,9 +98,6 @@ export default function Navbar() {
           <Link href="/Project" className={linkClass("/Project")}>
             Project
           </Link>
-          {/* <Link href="/StockExchangeTest" className={linkClass("/StockExchangeTest")}>
-            StockExchangeTest
-          </Link> */}
         </div>
 
         <button onClick={toggleTheme} className="max-sm:ml-auto">

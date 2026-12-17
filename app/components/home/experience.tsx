@@ -69,14 +69,19 @@ export default function experience() {
 					<Timeline.Root>
 						{[
 							{
+								title: "Bangkok Bank (BBL)",
+								desc: "Software Developer",
+								period: "May 2026 - Present"
+							},
+							{
 								title: "Sony Device Technology",
 								desc: "Full Stack Developer",
-								period: "Oct 2024 - Present"
+								period: "Oct 2024 - Apr 2026 (1 Year 6 Months)"
 							},
 							{
 								title: "Fling Co, Ltd.",
 								desc: "Software Developer - Intern",
-								period: "June 2023 - Aug 2023"
+								period: "June 2023 - Aug 2023 (3 Months)"
 							},
 						].map((item, i) => (
 							<motion.div
