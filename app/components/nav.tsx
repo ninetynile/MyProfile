@@ -38,7 +38,7 @@ export default function Navbar() {
   );
 
   return (
-    <nav className={` text-white w-[calc(100dvw-2rem)] fixed mt-4 mx-4 rounded-3xl backdrop-blur-sm z-10 ${resolvedTheme === 'dark' ? 'bg-slate-200/20' : 'bg-black/50'}`}>
+    <nav className={` text-white w-[calc(100dvw-4rem)] fixed mt-4 mx-4 rounded-3xl backdrop-blur-sm z-10 ${resolvedTheme === 'dark' ? 'bg-slate-200/20' : 'bg-black/50'}`}>
       {/* Top bar */}
       <div className="h-14 flex items-center justify-between max-sm:justify-start gap-8 px-4">
         <Link

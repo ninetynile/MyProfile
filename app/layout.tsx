@@ -5,6 +5,7 @@ import { Space_Mono } from "next/font/google";
 import { Provider } from "@/components/ui/provider";
 import "./globals.css";
 import Navbar from "@/app/components/nav";
+import DockNavbar from "@/app/components/nav2";
 import { Box } from "@chakra-ui/react";
 import { useEffect, useRef } from "react";
 
