@@ -38,6 +38,7 @@ export default function ProjectCard({
         objectFit="cover"
       />
 
+
       <Card.Body gap="2">
         <Card.Title>{title}</Card.Title>
         <Card.Description>{description}</Card.Description>
